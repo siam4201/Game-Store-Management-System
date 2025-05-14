@@ -28,6 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+ Loadin_Screen
+            this.components = new System.ComponentModel.Container();
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Text = "Loading_Screen";
+        }
+
+        #endregion
+
             this.circularProgressBar1 = new CircularProgressBar.CircularProgressBar();
             this.SuspendLayout();
             // 
@@ -78,5 +87,6 @@
         #endregion
 
         private CircularProgressBar.CircularProgressBar circularProgressBar1;
+master
     }
 }
