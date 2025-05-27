@@ -67,12 +67,6 @@
     <Compile Include="Games_List.Designer.cs">
       <DependentUpon>Games_List.cs</DependentUpon>
     </Compile>
-    <Compile Include="Loading_Screen.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Loading_Screen.Designer.cs">
-      <DependentUpon>Loading_Screen.cs</DependentUpon>
-    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
@@ -80,9 +74,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Games_List.resx">
       <DependentUpon>Games_List.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Loading_Screen.resx">
-      <DependentUpon>Loading_Screen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
