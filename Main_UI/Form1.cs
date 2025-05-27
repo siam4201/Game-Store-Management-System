@@ -85,7 +85,7 @@ namespace Main_UI
         private void button2_Click(object sender, EventArgs e)
         {
             Games_List gameslist1 = new Games_List();
-            gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
+            //gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
             gameslist1.GameName = "TitanFall 2";
             gameslist1.Price = "$50";
             gameslist1.ReleaseDate = "28/10/2016";
@@ -110,7 +110,7 @@ namespace Main_UI
         private void button1_Click(object sender, EventArgs e)
         {
             Games_List gameslist1 = new Games_List();
-            gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
+            //gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
             gameslist1.GameName = "TitanFall 2";
             gameslist1.Price = "$50";
             gameslist1.ReleaseDate = "28/10/2016";
@@ -118,7 +118,7 @@ namespace Main_UI
             gameslist1.Tag2 = "Adventure";
 
             Games_List gameslist2 = new Games_List();
-            gameslist2.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\hero_1562700397.png");
+            //gameslist2.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\hero_1562700397.png");
             gameslist2.GameName = "Mortal Kombat";
             gameslist2.Price = "$40";
             gameslist2.ReleaseDate = "7/4/2015";
@@ -192,7 +192,7 @@ namespace Main_UI
             if (textBox1.Text.ToUpper() == "TITANFALL 2")
             {
                 Games_List gameslist1 = new Games_List();
-                gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
+                //gameslist1.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\tu-bui-titanfall-box-cover-02.jpg");
                 gameslist1.GameName = "TitanFall 2";
                 gameslist1.Price = "$50";
                 gameslist1.ReleaseDate = "28/10/2016";
@@ -206,7 +206,7 @@ namespace Main_UI
             else if (textBox1.Text.ToUpper() == "MORTAL KOMBAT X")
             {
                 Games_List gameslist2 = new Games_List();
-                gameslist2.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\hero_1562700397.png");
+                //gameslist2.Icon = Image.FromFile(@"C:\Users\siams\Downloads\CSharp Project\Cover Art\hero_1562700397.png");
                 gameslist2.GameName = "Mortal Kombat";
                 gameslist2.Price = "$40";
                 gameslist2.ReleaseDate = "7/4/2015";
