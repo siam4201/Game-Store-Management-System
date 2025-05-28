@@ -118,15 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="pictureBox2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAONJREFUSEvF
-        ltENwjAMRLMGE/HTReCLAVmHPXCgqZzk4pypcCI9obzad1LFR9P1sS0BygigjKAXKV1adxaUWV9kQHgK
-        d+3PkLP2zKq8GvqI7+Ar/7bPvMi5jbKqyyGNBZZZRicKs0ULZhfKAhPQwu5AqWGDMq5ZJFuYQGZGAyXC
-        CraejYByBCpAjgFKC1204y7NQDlDFf5UmoFyxpJiOfGvWk78n8sqsJ6NgLKFCWZmNFBqPIGuWSQLnqAC
-        uwNlhg1AMLtYnigtzDJ6IYPWggc5w/L6svhjL/7zNhIoI4Dy/2zpDUo1Ua4VASo3AAAAAElFTkSuQmCC
-</value>
-  </data>
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         /9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsN
@@ -473,6 +464,15 @@
         EBoIViTHbA5P51y1nZaHZh480kn3PVGhEMLC8meNdvyY71T0WK4meUxlRFnq3eq97qEt0qrOQ/OM0+12
         rEixfL8+48mvE9+MbSPomot6FDWprizuGTyu9WNOtYp4wWAzjn1q94pvre4teARIo6gVwNtrMpdlVmGO
         +a7aNZSirqxyVKeuh//Z
+</value>
+  </data>
+  <data name="pictureBox2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAONJREFUSEvF
+        ltENwjAMRLMGE/HTReCLAVmHPXCgqZzk4pypcCI9obzad1LFR9P1sS0BygigjKAXKV1adxaUWV9kQHgK
+        d+3PkLP2zKq8GvqI7+Ar/7bPvMi5jbKqyyGNBZZZRicKs0ULZhfKAhPQwu5AqWGDMq5ZJFuYQGZGAyXC
+        CraejYByBCpAjgFKC1204y7NQDlDFf5UmoFyxpJiOfGvWk78n8sqsJ6NgLKFCWZmNFBqPIGuWSQLnqAC
+        uwNlhg1AMLtYnigtzDJ6IYPWggc5w/L6svhjL/7zNhIoI4Dy/2zpDUo1Ua4VASo3AAAAAElFTkSuQmCC
 </value>
   </data>
 </root>
