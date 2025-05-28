@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Main_UI
 {
-    public partial class Loading_Screen : Form
+    public partial class Login : Form
     {
-        public Loading_Screen()
+        public Login()
         {
             InitializeComponent();
         }
