@@ -227,5 +227,15 @@ namespace Main_UI
         {
 
         }
+
+        private void lbl_Name_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel10_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
