@@ -274,6 +274,7 @@
             this.register_notRobot.TabIndex = 22;
             this.register_notRobot.Text = "I\'m not a robot";
             this.register_notRobot.UseVisualStyleBackColor = true;
+            this.register_notRobot.CheckedChanged += new System.EventHandler(this.register_notRobot_CheckedChanged);
             // 
             // textBox1
             // 

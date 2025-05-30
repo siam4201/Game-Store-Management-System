@@ -90,14 +90,14 @@ namespace Main_UI
             
             string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username";
 
-            
-            using (SqlCommand cmd = new SqlCommand(query, Con))
+            using (SqlConnection conn = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@Username", username);
 
                 try
                 {
-                    Con.Open();
+                    conn.Open();
                     int count = (int)cmd.ExecuteScalar();
                     return count > 0;
                 }
@@ -111,7 +111,7 @@ namespace Main_UI
 
         private void register_btn_Click(object sender, EventArgs e)
         {
-            Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            
             string email = register_email.Text.Trim();
             string username = register_username.Text.Trim();
             string password = register_password.Text;
@@ -143,7 +143,13 @@ namespace Main_UI
                 return;
             }
 
+            if(register_notRobot.Checked)
+            {
+
+            }
+
             string query = "INSERT INTO Regular_User (Email, Username, Password, Hint) VALUES (@Email, @Username, @Password, @Hint)";
+            using(Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             using (SqlCommand cmd = new SqlCommand(query, Con))
             {
                 cmd.Parameters.AddWithValue("@Email", email);
@@ -156,13 +162,17 @@ namespace Main_UI
                     Con.Open();
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Registration successful.");
-                    Con.Close();
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error: " + ex.Message);
                 }
             }
+        }
+
+        private void register_notRobot_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

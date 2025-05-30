@@ -75,10 +75,10 @@ namespace Main_UI
 
         private bool ValidateLogin(string username, string password)
         {
-            Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            
             string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username AND Password = @Password";
 
-            
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             using (SqlCommand cmd = new SqlCommand(query, Con))
             {
                 cmd.Parameters.AddWithValue("@Username", username);
