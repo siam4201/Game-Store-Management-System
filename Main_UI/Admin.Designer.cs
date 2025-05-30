@@ -84,7 +84,7 @@
             this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button5.Font = new System.Drawing.Font("Pixelify Sans", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button5.Location = new System.Drawing.Point(526, 198);
+            this.button5.Location = new System.Drawing.Point(525, 265);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(192, 73);
             this.button5.TabIndex = 13;
