@@ -62,6 +62,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(427, 600);
             this.panel1.TabIndex = 9;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // label8
             // 
@@ -89,7 +90,7 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(62, 488);
+            this.label5.Location = new System.Drawing.Point(70, 488);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(267, 24);
             this.label5.TabIndex = 10;
@@ -148,7 +149,7 @@
             // 
             this.Label6.AutoSize = true;
             this.Label6.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label6.Location = new System.Drawing.Point(457, 277);
+            this.Label6.Location = new System.Drawing.Point(458, 277);
             this.Label6.Name = "Label6";
             this.Label6.Size = new System.Drawing.Size(104, 22);
             this.Label6.TabIndex = 14;
@@ -160,7 +161,7 @@
             this.register_username.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_username.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_username.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.register_username.Location = new System.Drawing.Point(459, 227);
+            this.register_username.Location = new System.Drawing.Point(458, 240);
             this.register_username.Name = "register_username";
             this.register_username.Size = new System.Drawing.Size(300, 24);
             this.register_username.TabIndex = 13;
@@ -170,7 +171,7 @@
             // 
             this.Label1.AutoSize = true;
             this.Label1.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label1.Location = new System.Drawing.Point(457, 202);
+            this.Label1.Location = new System.Drawing.Point(458, 215);
             this.Label1.Name = "Label1";
             this.Label1.Size = new System.Drawing.Size(105, 22);
             this.Label1.TabIndex = 12;
@@ -226,7 +227,7 @@
             this.register_email.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_email.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_email.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.register_email.Location = new System.Drawing.Point(458, 165);
+            this.register_email.Location = new System.Drawing.Point(458, 179);
             this.register_email.Name = "register_email";
             this.register_email.Size = new System.Drawing.Size(300, 24);
             this.register_email.TabIndex = 21;
@@ -235,7 +236,7 @@
             // 
             this.Label4.AutoSize = true;
             this.Label4.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Label4.Location = new System.Drawing.Point(457, 140);
+            this.Label4.Location = new System.Drawing.Point(458, 154);
             this.Label4.Name = "Label4";
             this.Label4.Size = new System.Drawing.Size(73, 22);
             this.Label4.TabIndex = 20;
