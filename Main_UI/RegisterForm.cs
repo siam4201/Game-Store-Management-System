@@ -1,20 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data;
+using Microsoft.Data.SqlClient;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using System.Text.RegularExpressions;
 
 namespace Main_UI
 {
     public partial class RegisterForm : Form
     {
+        SqlConnection Con;
         public RegisterForm()
         {
             InitializeComponent();
+           
         }
 
         private void Register_Load(object sender, EventArgs e)
@@ -72,7 +77,92 @@ namespace Main_UI
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
+            
+        }
 
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private bool UsernameExists(string username)
+        {
+            
+            string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username";
+
+            
+            using (SqlCommand cmd = new SqlCommand(query, Con))
+            {
+                cmd.Parameters.AddWithValue("@Username", username);
+
+                try
+                {
+                    Con.Open();
+                    int count = (int)cmd.ExecuteScalar();
+                    return count > 0;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error checking username: " + ex.Message);
+                    return true; // Assume exists to be safe
+                }
+            }
+        }
+
+        private void register_btn_Click(object sender, EventArgs e)
+        {
+            Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            string email = register_email.Text.Trim();
+            string username = register_username.Text.Trim();
+            string password = register_password.Text;
+            string confirmPassword = register_cPassword.Text;
+            string hint = textBox1.Text.Trim();
+
+            if (!Regex.IsMatch(email, @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+            {
+                MessageBox.Show("Invalid email format.");
+                return;
+            }
+
+            if (UsernameExists(username))
+            {
+                MessageBox.Show("Username already exists. Please choose another.");
+                return;
+            }
+
+            if (password.Length < 8 || !password.Any(char.IsUpper))
+            {
+                MessageBox.Show("Password must be at least 8 characters long and contain at least one uppercase letter.");
+                return;
+            }
+
+            
+            if (password != confirmPassword)
+            {
+                MessageBox.Show("Passwords do not match.");
+                return;
+            }
+
+            string query = "INSERT INTO Regular_User (Email, Username, Password, Hint) VALUES (@Email, @Username, @Password, @Hint)";
+            using (SqlCommand cmd = new SqlCommand(query, Con))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Username", username);
+                cmd.Parameters.AddWithValue("@Password", password); // Consider hashing!
+                cmd.Parameters.AddWithValue("@Hint", hint);
+
+                try
+                {
+                    Con.Open();
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Registration successful.");
+                    Con.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
         }
     }
 }

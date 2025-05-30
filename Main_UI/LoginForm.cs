@@ -6,12 +6,15 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Data;
+using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 
 namespace Main_UI
 {
     public partial class LoginForm : Form
     {
+        SqlConnection Con;
         public LoginForm()
         {
             InitializeComponent();
@@ -68,6 +71,55 @@ namespace Main_UI
             regForm.Show();
 
             this.Hide();
+        }
+
+        private bool ValidateLogin(string username, string password)
+        {
+            Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+            string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username AND Password = @Password";
+
+            
+            using (SqlCommand cmd = new SqlCommand(query, Con))
+            {
+                cmd.Parameters.AddWithValue("@Username", username);
+                cmd.Parameters.AddWithValue("@Password", password); 
+
+                try
+                {
+                    Con.Open();
+                    int count = (int)cmd.ExecuteScalar();
+                    return count == 1;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Login error: " + ex.Message);
+                    return false;
+                }
+
+
+            }
+        }
+
+        private void login_btn_Click(object sender, EventArgs e)
+        {
+            string username = login_username.Text.Trim();
+            string password = login_password.Text;
+
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Please enter both username and password.");
+                return;
+            }
+
+            if (ValidateLogin(username, password))
+            {
+                MessageBox.Show("Login successful!");
+                // Proceed to next form or main app window
+            }
+            else
+            {
+                MessageBox.Show("Invalid username or password.");
+            }
         }
     }
 }
