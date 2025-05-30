@@ -123,5 +123,15 @@
   <ItemGroup>
     <None Include="Resources\Logo_icon.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\1 %282%29.png" />
+    <Content Include="Resources\game-icon-png-4480-Picsart-BackgroundRemover.png" />
+    <Content Include="Resources\hero_1562700397.png" />
+    <Content Include="Resources\Loading1.gif" />
+    <Content Include="Resources\Loading_Screen.gif" />
+    <Content Include="Resources\tu-bui-titanfall-box-cover-02.jpg" />
+    <Content Include="Resources\tu-bui-titanfall-box-cover-021.jpg" />
+    <Content Include="Resources\tu-bui-titanfall-box-cover-0212.jpg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
