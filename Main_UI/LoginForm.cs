@@ -76,7 +76,7 @@ namespace Main_UI
         private bool ValidateLogin(string username, string password)
         {
             
-            string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username AND Password = @Password";
+            string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username AND Password = @Password";
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             using (SqlCommand cmd = new SqlCommand(query, Con))
@@ -111,15 +111,33 @@ namespace Main_UI
                 return;
             }
 
-            if (ValidateLogin(username, password))
+            if (!username.Equals("Admin"))
             {
-                MessageBox.Show("Login successful!");
-                // Proceed to next form or main app window
+                if (ValidateLogin(username, password))
+                {
+                    User_Library UL = new User_Library(username);
+                    UL.Show();
+                    this.Hide();
+                }
+                else
+                {
+                    MessageBox.Show("Invalid username or password.");
+                }
             }
+
             else
             {
-                MessageBox.Show("Invalid username or password.");
+                Admin_Form admin = new Admin_Form();
+                admin.Show();
+                this.Hide();
             }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Dev_Registration DR = new Dev_Registration();
+            DR.Show();
+            this.Hide();
         }
     }
 }

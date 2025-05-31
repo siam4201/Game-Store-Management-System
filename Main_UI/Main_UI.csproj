@@ -169,11 +169,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin.cs">
+    <Compile Include="Admin_Form.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Admin.Designer.cs">
-      <DependentUpon>Admin.cs</DependentUpon>
+    <Compile Include="Admin_Form.Designer.cs">
+      <DependentUpon>Admin_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dev_Registration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dev_Registration.Designer.cs">
+      <DependentUpon>Dev_Registration.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -186,6 +192,12 @@
     </Compile>
     <Compile Include="Games_List.Designer.cs">
       <DependentUpon>Games_List.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Library_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Library_List.Designer.cs">
+      <DependentUpon>Library_List.cs</DependentUpon>
     </Compile>
     <Compile Include="Loading.cs">
       <SubType>Form</SubType>
@@ -207,20 +219,26 @@
     <Compile Include="User_Library.Designer.cs">
       <DependentUpon>User_Library.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Admin.resx">
-      <DependentUpon>Admin.cs</DependentUpon>
-    </EmbeddedResource>
     <Compile Include="RegisterForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Admin_Form.resx">
+      <DependentUpon>Admin_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dev_Registration.resx">
+      <DependentUpon>Dev_Registration.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Games_List.resx">
       <DependentUpon>Games_List.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Library_List.resx">
+      <DependentUpon>Library_List.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Loading.resx">
       <DependentUpon>Loading.cs</DependentUpon>
@@ -263,11 +281,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\1 %282%29.png" />
-    <Content Include="Resources\Database\SQLQuery1.sql" />
     <Content Include="Resources\game-icon-png-4480-Picsart-BackgroundRemover.png" />
     <Content Include="Resources\hero_1562700397.png" />
     <Content Include="Resources\Loading1.gif" />
     <Content Include="Resources\Loading_Screen.gif" />
+    <Content Include="Resources\SQLQuery1.sql" />
     <Content Include="Resources\tu-bui-titanfall-box-cover-02.jpg" />
     <Content Include="Resources\tu-bui-titanfall-box-cover-021.jpg" />
     <Content Include="Resources\tu-bui-titanfall-box-cover-0212.jpg" />

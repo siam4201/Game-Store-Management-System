@@ -75,6 +75,7 @@
             this.lbl_name.Text = "Name";
             this.lbl_name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lbl_name.UseVisualStyleBackColor = false;
+            this.lbl_name.Click += new System.EventHandler(this.lbl_name_Click);
             // 
             // lbl_tag2
             // 

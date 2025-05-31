@@ -88,7 +88,7 @@ namespace Main_UI
         private bool UsernameExists(string username)
         {
             
-            string query = "SELECT COUNT(*) FROM Regular_User WHERE Username = @Username";
+            string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username";
 
             using (SqlConnection conn = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -143,29 +143,53 @@ namespace Main_UI
                 return;
             }
 
-            if(register_notRobot.Checked)
+            if(!register_notRobot.Checked)
             {
-
+                MessageBox.Show("Complete the captcha");
+                return;
             }
 
-            string query = "INSERT INTO Regular_User (Email, Username, Password, Hint) VALUES (@Email, @Username, @Password, @Hint)";
-            using(Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
-            using (SqlCommand cmd = new SqlCommand(query, Con))
-            {
-                cmd.Parameters.AddWithValue("@Email", email);
-                cmd.Parameters.AddWithValue("@Username", username);
-                cmd.Parameters.AddWithValue("@Password", password); // Consider hashing!
-                cmd.Parameters.AddWithValue("@Hint", hint);
 
-                try
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            {
+                string insertUserQuery = @"
+                INSERT INTO Users (Username, Email, Password, Hint,Flag)
+                VALUES (@Username, @Email, @Password, @Hint,@Flag);
+                SELECT CAST(SCOPE_IDENTITY() AS INT);";  
+                using (SqlCommand cmd = new SqlCommand(insertUserQuery, Con))
                 {
-                    Con.Open();
-                    cmd.ExecuteNonQuery();
-                    MessageBox.Show("Registration successful.");
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message);
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    cmd.Parameters.AddWithValue("@Username", username);
+                    cmd.Parameters.AddWithValue("@Password", password); 
+                    cmd.Parameters.AddWithValue("@Hint", hint);
+                    cmd.Parameters.AddWithValue("@Flag", 'T');
+
+
+                    try
+                    {
+                        Con.Open();
+                        int newRE_Id = (int)cmd.ExecuteScalar();
+
+                        string insertLibraryQuery = "INSERT INTO G_Library DEFAULT VALUES; SELECT CAST(SCOPE_IDENTITY() AS INT);";
+                        int newL_Id;
+                        using (SqlCommand libCmd = new SqlCommand(insertLibraryQuery, Con))
+                        {
+                            newL_Id = (int)libCmd.ExecuteScalar();
+                        }
+
+                        string insertRegularQuery = "INSERT INTO Regular_Users (RE_Id,L_Id) VALUES (@RE_Id,@L_Id)";
+                        using (SqlCommand regularCmd = new SqlCommand(insertRegularQuery, Con))
+                        {
+                            regularCmd.Parameters.AddWithValue("@RE_Id", newRE_Id);
+                            regularCmd.Parameters.AddWithValue("@L_Id", newL_Id);
+                            regularCmd.ExecuteNonQuery();
+                        }
+                        MessageBox.Show("Registration successful.");
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message);
+                    }
                 }
             }
         }

@@ -47,9 +47,13 @@ namespace Main_UI
         [Category("Custom Prop")]
         public Image Icon
         { get { return _icon; } set { _icon = value; pictureBox1.Image = value; } }
-        [Category("Custom Prop")]
         #endregion
         private void button3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lbl_name_Click(object sender, EventArgs e)
         {
 
         }
