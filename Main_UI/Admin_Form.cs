@@ -16,5 +16,12 @@ namespace Main_UI
         {
             InitializeComponent();
         }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            LoginForm LF = new LoginForm();
+            LF.Show();
+            this.Hide();
+        }
     }
 }

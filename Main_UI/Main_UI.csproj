@@ -175,6 +175,12 @@
     <Compile Include="Admin_Form.Designer.cs">
       <DependentUpon>Admin_Form.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dev_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dev_Form.Designer.cs">
+      <DependentUpon>Dev_Form.cs</DependentUpon>
+    </Compile>
     <Compile Include="Dev_Registration.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -227,6 +233,9 @@
     </Compile>
     <EmbeddedResource Include="Admin_Form.resx">
       <DependentUpon>Admin_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dev_Form.resx">
+      <DependentUpon>Dev_Form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dev_Registration.resx">
       <DependentUpon>Dev_Registration.cs</DependentUpon>
@@ -282,13 +291,15 @@
   <ItemGroup>
     <Content Include="Resources\1 %282%29.png" />
     <Content Include="Resources\game-icon-png-4480-Picsart-BackgroundRemover.png" />
-    <Content Include="Resources\hero_1562700397.png" />
+    <Content Include="Resources\Game_Images\Mortal_Kombat.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Loading1.gif" />
     <Content Include="Resources\Loading_Screen.gif" />
     <Content Include="Resources\SQLQuery1.sql" />
-    <Content Include="Resources\tu-bui-titanfall-box-cover-02.jpg" />
-    <Content Include="Resources\tu-bui-titanfall-box-cover-021.jpg" />
-    <Content Include="Resources\tu-bui-titanfall-box-cover-0212.jpg" />
+    <Content Include="Resources\Game_Images\Titanfall2.jpg" />
+    <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-021.jpg" />
+    <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-0212.jpg" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

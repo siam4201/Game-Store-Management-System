@@ -57,5 +57,10 @@ namespace Main_UI
         {
 
         }
+
+        private void Games_List_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

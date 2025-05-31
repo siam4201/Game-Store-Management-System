@@ -105,6 +105,7 @@ namespace Main_UI
             string username = login_username.Text.Trim();
             string password = login_password.Text;
 
+
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Please enter both username and password.");
@@ -115,9 +116,19 @@ namespace Main_UI
             {
                 if (ValidateLogin(username, password))
                 {
-                    User_Library UL = new User_Library(username);
-                    UL.Show();
-                    this.Hide();
+                    if (!checkBox1.Checked)
+                    {
+                        User_Library UL = new User_Library(username);
+                        UL.Show();
+                        this.Hide();
+                    }
+
+                    else 
+                    {
+                        Dev_Form DF = new Dev_Form(username);
+                        DF.Show();
+                        this.Hide();
+                    }
                 }
                 else
                 {
