@@ -38,6 +38,7 @@
             this.Label3 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label8 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
             this.register_loginBtn = new System.Windows.Forms.Button();
             this.register_btn = new System.Windows.Forms.Button();
@@ -48,7 +49,6 @@
             this.close = new System.Windows.Forms.Label();
             this.Label6 = new System.Windows.Forms.Label();
             this.Label1 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -168,6 +168,17 @@
             this.label8.Size = new System.Drawing.Size(343, 23);
             this.label8.TabIndex = 23;
             this.label8.Text = "Game Store Management System";
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::Main_UI.Properties.Resources.Logo_icon;
+            this.pictureBox1.Location = new System.Drawing.Point(74, 28);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(131, 85);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 11;
+            this.pictureBox1.TabStop = false;
             // 
             // label5
             // 
@@ -290,17 +301,6 @@
             this.Label1.TabIndex = 29;
             this.Label1.Text = "USERNAME:";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::Main_UI.Properties.Resources.Logo_icon;
-            this.pictureBox1.Location = new System.Drawing.Point(74, 28);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(131, 85);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 11;
-            this.pictureBox1.TabStop = false;
-            // 
             // Dev_Registration
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -327,6 +327,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Dev_Registration";
             this.Text = "Dev_Registration";
+            this.Load += new System.EventHandler(this.Dev_Registration_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

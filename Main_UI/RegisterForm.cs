@@ -10,6 +10,7 @@ using Microsoft.Data;
 using Microsoft.Data.SqlClient;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using System.Text.RegularExpressions;
+using System.IO;
 
 namespace Main_UI
 {
@@ -153,8 +154,8 @@ namespace Main_UI
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             {
                 string insertUserQuery = @"
-                INSERT INTO Users (Username, Email, Password, Hint,Flag)
-                VALUES (@Username, @Email, @Password, @Hint,@Flag);
+                INSERT INTO Users (Username, Email, Password, Hint,Flag,ProfilePicturePath)
+                VALUES (@Username, @Email, @Password, @Hint,@Flag,@ProfilePicturePath);
                 SELECT CAST(SCOPE_IDENTITY() AS INT);";  
                 using (SqlCommand cmd = new SqlCommand(insertUserQuery, Con))
                 {
@@ -163,6 +164,7 @@ namespace Main_UI
                     cmd.Parameters.AddWithValue("@Password", password); 
                     cmd.Parameters.AddWithValue("@Hint", hint);
                     cmd.Parameters.AddWithValue("@Flag", 'T');
+                    cmd.Parameters.AddWithValue("@ProfilePicturePath", textBox3.Text);
 
 
                     try
@@ -197,6 +199,67 @@ namespace Main_UI
         private void register_notRobot_CheckedChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void register_showPass_CheckedChanged(object sender, EventArgs e)
+        {
+            if(!register_showPass.Checked)
+            {
+                register_password.PasswordChar = '*';
+            }
+
+            else
+            {
+                register_password.PasswordChar = '\0';
+            }
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (!checkBox1.Checked)
+            {
+                register_cPassword.PasswordChar = '*';
+            }
+
+            else
+            {
+                register_cPassword.PasswordChar = '\0';
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Title = "Select an Image";
+                ofd.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
+
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    string sourcePath = ofd.FileName;
+                    string fileName = Path.GetFileName(sourcePath); // e.g. "avatar1.png"
+
+                    // Destination folder (relative to bin\Debug or bin\Release)
+                    string destFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Game_Images");
+
+                    // Make sure the folder exists
+                    Directory.CreateDirectory(destFolder);
+
+                    // Final destination path
+                    string destPath = Path.Combine(destFolder, fileName);
+
+                    // Copy the image (overwrite if exists)
+                    File.Copy(sourcePath, destPath, true);
+
+                    // Save just the file name (e.g. "avatar1.png") to DB
+                    string imageNameForDatabase = fileName;
+                     
+                    textBox3.Text = imageNameForDatabase;
+                    
+
+                    
+                }
+            }
         }
     }
 }

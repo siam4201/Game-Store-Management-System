@@ -142,5 +142,10 @@ namespace Main_UI
             loginForm.Show();
             this.Hide();
         }
+
+        private void Dev_Registration_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

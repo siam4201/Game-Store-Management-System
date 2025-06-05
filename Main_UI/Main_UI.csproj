@@ -217,8 +217,26 @@
     <Compile Include="LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Manage_games.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Manage_games.Designer.cs">
+      <DependentUpon>Manage_games.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Manage_users.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Manage_users.Designer.cs">
+      <DependentUpon>Manage_users.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Users_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Users_List.Designer.cs">
+      <DependentUpon>Users_List.cs</DependentUpon>
+    </Compile>
     <Compile Include="User_Library.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -255,6 +273,12 @@
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Manage_games.resx">
+      <DependentUpon>Manage_games.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Manage_users.resx">
+      <DependentUpon>Manage_users.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -265,6 +289,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Users_List.resx">
+      <DependentUpon>Users_List.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="User_Library.resx">
       <DependentUpon>User_Library.cs</DependentUpon>
     </EmbeddedResource>
@@ -297,7 +324,9 @@
     <Content Include="Resources\Loading1.gif" />
     <Content Include="Resources\Loading_Screen.gif" />
     <Content Include="Resources\SQLQuery1.sql" />
-    <Content Include="Resources\Game_Images\Titanfall2.jpg" />
+    <Content Include="Resources\Game_Images\Titanfall2.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-021.jpg" />
     <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-0212.jpg" />
   </ItemGroup>

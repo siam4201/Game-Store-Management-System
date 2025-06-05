@@ -49,6 +49,9 @@
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.textBox2 = new System.Windows.Forms.TextBox();
+            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.button1 = new System.Windows.Forms.Button();
+            this.textBox3 = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -125,7 +128,7 @@
             this.register_btn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.register_btn.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.register_btn.ForeColor = System.Drawing.Color.White;
-            this.register_btn.Location = new System.Drawing.Point(345, 433);
+            this.register_btn.Location = new System.Drawing.Point(341, 433);
             this.register_btn.Margin = new System.Windows.Forms.Padding(2);
             this.register_btn.Name = "register_btn";
             this.register_btn.Size = new System.Drawing.Size(106, 34);
@@ -138,22 +141,24 @@
             // 
             this.register_showPass.AutoSize = true;
             this.register_showPass.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.register_showPass.Location = new System.Drawing.Point(344, 370);
+            this.register_showPass.Location = new System.Drawing.Point(547, 238);
             this.register_showPass.Margin = new System.Windows.Forms.Padding(2);
             this.register_showPass.Name = "register_showPass";
-            this.register_showPass.Size = new System.Drawing.Size(158, 22);
+            this.register_showPass.Size = new System.Drawing.Size(15, 14);
             this.register_showPass.TabIndex = 16;
-            this.register_showPass.Text = "Show Password";
             this.register_showPass.UseVisualStyleBackColor = true;
+            this.register_showPass.CheckedChanged += new System.EventHandler(this.register_showPass_CheckedChanged);
             // 
             // register_password
             // 
             this.register_password.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_password.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_password.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.register_password.ForeColor = System.Drawing.Color.White;
             this.register_password.Location = new System.Drawing.Point(342, 234);
             this.register_password.Margin = new System.Windows.Forms.Padding(2);
             this.register_password.Name = "register_password";
+            this.register_password.PasswordChar = '*';
             this.register_password.Size = new System.Drawing.Size(225, 20);
             this.register_password.TabIndex = 15;
             // 
@@ -174,6 +179,7 @@
             this.register_username.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_username.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_username.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.register_username.ForeColor = System.Drawing.Color.White;
             this.register_username.Location = new System.Drawing.Point(342, 184);
             this.register_username.Margin = new System.Windows.Forms.Padding(2);
             this.register_username.Name = "register_username";
@@ -222,9 +228,11 @@
             this.register_cPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_cPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_cPassword.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.register_cPassword.ForeColor = System.Drawing.Color.White;
             this.register_cPassword.Location = new System.Drawing.Point(341, 289);
             this.register_cPassword.Margin = new System.Windows.Forms.Padding(2);
             this.register_cPassword.Name = "register_cPassword";
+            this.register_cPassword.PasswordChar = '*';
             this.register_cPassword.Size = new System.Drawing.Size(225, 20);
             this.register_cPassword.TabIndex = 19;
             // 
@@ -245,6 +253,7 @@
             this.register_email.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.register_email.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.register_email.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.register_email.ForeColor = System.Drawing.Color.White;
             this.register_email.Location = new System.Drawing.Point(342, 134);
             this.register_email.Margin = new System.Windows.Forms.Padding(2);
             this.register_email.Name = "register_email";
@@ -267,7 +276,7 @@
             // 
             this.register_notRobot.AutoSize = true;
             this.register_notRobot.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.register_notRobot.Location = new System.Drawing.Point(344, 396);
+            this.register_notRobot.Location = new System.Drawing.Point(451, 438);
             this.register_notRobot.Margin = new System.Windows.Forms.Padding(2);
             this.register_notRobot.Name = "register_notRobot";
             this.register_notRobot.Size = new System.Drawing.Size(157, 22);
@@ -281,6 +290,7 @@
             this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox1.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox1.ForeColor = System.Drawing.Color.White;
             this.textBox1.Location = new System.Drawing.Point(342, 342);
             this.textBox1.Margin = new System.Windows.Forms.Padding(2);
             this.textBox1.Name = "textBox1";
@@ -311,12 +321,53 @@
             this.textBox2.TabIndex = 25;
             this.textBox2.Text = "Password Should Include:\r\n1.Minimum 8 Character\r\n2.One uppercase";
             // 
+            // checkBox1
+            // 
+            this.checkBox1.AutoSize = true;
+            this.checkBox1.Font = new System.Drawing.Font("Pixelify Sans", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBox1.Location = new System.Drawing.Point(547, 293);
+            this.checkBox1.Margin = new System.Windows.Forms.Padding(2);
+            this.checkBox1.Name = "checkBox1";
+            this.checkBox1.Size = new System.Drawing.Size(15, 14);
+            this.checkBox1.TabIndex = 26;
+            this.checkBox1.UseVisualStyleBackColor = true;
+            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            // 
+            // button1
+            // 
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Pixelify Sans", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.Location = new System.Drawing.Point(341, 382);
+            this.button1.Margin = new System.Windows.Forms.Padding(2);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(168, 34);
+            this.button1.TabIndex = 27;
+            this.button1.Text = "Add Profile Picture";
+            this.button1.UseVisualStyleBackColor = false;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // textBox3
+            // 
+            this.textBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
+            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox3.Font = new System.Drawing.Font("Pixelify Sans", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox3.Location = new System.Drawing.Point(547, 396);
+            this.textBox3.Multiline = true;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(182, 20);
+            this.textBox3.TabIndex = 28;
+            // 
             // RegisterForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
             this.ClientSize = new System.Drawing.Size(741, 488);
+            this.Controls.Add(this.textBox3);
+            this.Controls.Add(this.button1);
+            this.Controls.Add(this.checkBox1);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.label7);
@@ -370,5 +421,8 @@
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.TextBox textBox3;
     }
 }

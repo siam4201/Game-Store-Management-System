@@ -9,6 +9,11 @@ Create Table Users(
 	Flag Char(1)
 );
 
+ALTER TABLE Users ADD ProfilePicturePath VARCHAR(255);
+
+ALTER TABLE Users
+ALTER COLUMN UserName VARCHAR(50);
+
 select * from Users
 
 Drop Table Users
