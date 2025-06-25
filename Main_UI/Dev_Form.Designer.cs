@@ -124,6 +124,7 @@
             this.Games.TabIndex = 35;
             this.Games.Text = "Add/Manage Games";
             this.Games.UseVisualStyleBackColor = false;
+            this.Games.Click += new System.EventHandler(this.Games_Click);
             // 
             // Dev_Form
             // 

@@ -16,7 +16,13 @@ namespace Main_UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1("Papahaven"));
+            //Application.Run(new User_Library(3));
+            //Application.Run(new Form1(3));
+            //Application.Run(new RegisterForm());
+            //Application.Run(new Add_Fund(3));
+            Application.Run(new Add_Games(2));
+
+
         }
     }
 }

@@ -13,11 +13,11 @@ namespace Main_UI
 {
     public partial class Dev_Form : Form
     {
-        private string username;
-        public Dev_Form(string username)
+        private int userid;
+        public Dev_Form(int userid)
         {
             InitializeComponent();
-            this.username = username;
+            this.userid = userid;
         }
 
         private void button6_Click(object sender, EventArgs e)
@@ -28,6 +28,11 @@ namespace Main_UI
         }
 
         private void Dev_Form_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Games_Click(object sender, EventArgs e)
         {
 
         }

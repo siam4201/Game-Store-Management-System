@@ -47,9 +47,9 @@
             this.lbl_tag3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(92)))), ((int)(((byte)(104)))));
             this.lbl_tag3.Font = new System.Drawing.Font("Pixelify Sans", 9.749999F, System.Drawing.FontStyle.Bold);
             this.lbl_tag3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
-            this.lbl_tag3.Location = new System.Drawing.Point(35, 1);
+            this.lbl_tag3.Location = new System.Drawing.Point(35, 0);
             this.lbl_tag3.Name = "lbl_tag3";
-            this.lbl_tag3.Size = new System.Drawing.Size(212, 29);
+            this.lbl_tag3.Size = new System.Drawing.Size(216, 29);
             this.lbl_tag3.TabIndex = 26;
             this.lbl_tag3.Text = "Action";
             this.lbl_tag3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;

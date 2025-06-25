@@ -146,12 +146,13 @@
             this.Games.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Games.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.Games.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.Games.Location = new System.Drawing.Point(278, 354);
+            this.Games.Location = new System.Drawing.Point(269, 354);
             this.Games.Name = "Games";
             this.Games.Size = new System.Drawing.Size(154, 62);
             this.Games.TabIndex = 26;
             this.Games.Text = "Manage Games";
             this.Games.UseVisualStyleBackColor = false;
+            this.Games.Click += new System.EventHandler(this.Games_Click);
             // 
             // Admin_Form
             // 

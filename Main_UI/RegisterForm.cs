@@ -118,6 +118,7 @@ namespace Main_UI
             string password = register_password.Text;
             string confirmPassword = register_cPassword.Text;
             string hint = textBox1.Text.Trim();
+            
 
             if (!Regex.IsMatch(email, @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
             {
@@ -154,9 +155,8 @@ namespace Main_UI
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             {
                 string insertUserQuery = @"
-                INSERT INTO Users (Username, Email, Password, Hint,Flag,ProfilePicturePath)
-                VALUES (@Username, @Email, @Password, @Hint,@Flag,@ProfilePicturePath);
-                SELECT CAST(SCOPE_IDENTITY() AS INT);";  
+                INSERT INTO Users (Username, Email, Password, Hint,Flag,userType, ProfilePicturePath)
+                VALUES (@Username, @Email, @Password, @Hint,@Flag,'User',@ProfilePicturePath);";
                 using (SqlCommand cmd = new SqlCommand(insertUserQuery, Con))
                 {
                     cmd.Parameters.AddWithValue("@Email", email);
@@ -164,28 +164,15 @@ namespace Main_UI
                     cmd.Parameters.AddWithValue("@Password", password); 
                     cmd.Parameters.AddWithValue("@Hint", hint);
                     cmd.Parameters.AddWithValue("@Flag", 'T');
-                    cmd.Parameters.AddWithValue("@ProfilePicturePath", textBox3.Text);
+                    cmd.Parameters.AddWithValue("@ProfilePicturePath", textBox3.Tag);
 
 
                     try
                     {
                         Con.Open();
-                        int newRE_Id = (int)cmd.ExecuteScalar();
 
-                        string insertLibraryQuery = "INSERT INTO G_Library DEFAULT VALUES; SELECT CAST(SCOPE_IDENTITY() AS INT);";
-                        int newL_Id;
-                        using (SqlCommand libCmd = new SqlCommand(insertLibraryQuery, Con))
-                        {
-                            newL_Id = (int)libCmd.ExecuteScalar();
-                        }
-
-                        string insertRegularQuery = "INSERT INTO Regular_Users (RE_Id,L_Id) VALUES (@RE_Id,@L_Id)";
-                        using (SqlCommand regularCmd = new SqlCommand(insertRegularQuery, Con))
-                        {
-                            regularCmd.Parameters.AddWithValue("@RE_Id", newRE_Id);
-                            regularCmd.Parameters.AddWithValue("@L_Id", newL_Id);
-                            regularCmd.ExecuteNonQuery();
-                        }
+                        cmd.ExecuteNonQuery();
+                        
                         MessageBox.Show("Registration successful.");
                     }
                     catch (Exception ex)
@@ -237,27 +224,42 @@ namespace Main_UI
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
                     string sourcePath = ofd.FileName;
+                    Console.WriteLine(sourcePath);
                     string fileName = Path.GetFileName(sourcePath); // e.g. "avatar1.png"
 
+                    Console.WriteLine(fileName);
                     // Destination folder (relative to bin\Debug or bin\Release)
-                    string destFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Game_Images");
+                    string destFolder = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture"; //Laptop Change
 
-                    // Make sure the folder exists
-                    Directory.CreateDirectory(destFolder);
-
-                    // Final destination path
+                    // Full path to the destination file
                     string destPath = Path.Combine(destFolder, fileName);
 
-                    // Copy the image (overwrite if exists)
-                    File.Copy(sourcePath, destPath, true);
+                    // Ensure the destination folder exists
+                    if (!Directory.Exists(destFolder))
+                    {
+                        Directory.CreateDirectory(destFolder);
+                    }
 
+                    // Final destination path
+                    try
+                    {
+                        // Copy the image (overwrite if exists)
+                        System.IO.File.Copy(sourcePath, destPath);
+                        MessageBox.Show(destPath);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Copy failed: " + ex.Message);
+                    }
                     // Save just the file name (e.g. "avatar1.png") to DB
-                    string imageNameForDatabase = fileName;
+                    string imageNameForDatabase = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\" + fileName;
                      
-                    textBox3.Text = imageNameForDatabase;
-                    
+                    textBox3.Text = fileName;
+                    textBox3.Tag = imageNameForDatabase;
 
-                    
+
+
+
                 }
             }
         }

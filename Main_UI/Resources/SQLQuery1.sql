@@ -1,44 +1,87 @@
-﻿
-
-Create Table Users(
+﻿Create Table Users(
 	Id int primary KEY identity(1,1),
-	UserName varchar(10),
+	UserName varchar(50),
 	Email varchar(30),
 	Password varchar(16),
 	Hint varchar(30),
-	Flag Char(1)
+	Flag Char(1),
+	ProfilePicturePath VARCHAR(255),
+	userType Varchar(20),
+	Wallet Float default 0
 );
 
-ALTER TABLE Users ADD ProfilePicturePath VARCHAR(255);
 
-ALTER TABLE Users
-ALTER COLUMN UserName VARCHAR(50);
 
 select * from Users
 
-Drop Table Users
+update Users set wallet = 0
 
-CREATE TABLE G_Library (
-    L_Id INT PRIMARY KEY identity(1,1),  
+update Users set ProfilePicturePath = 'C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\Pancake.jpg' where Id = 3
+
+
+INSERT INTO Users (UserName, Email, Password, Hint, Flag,userType, ProfilePicturePath)
+VALUES ('dev_user1', 'dev1@example.com', 'securepass123', 'first pet name', 'T','User', 'C:\images\dev1.jpg');
+
+CREATE TABLE Games (
+    G_Id INT PRIMARY KEY IDENTITY(1,1),
+    G_Title VARCHAR(20),
+    G_Price FLOAT(7),
+    G_ReleaseDate DATE,
+    G_Size FLOAT(5),
+    Image VARCHAR(255), 
+    Id INT,
+    FOREIGN KEY (Id) REFERENCES Users(Id),
+	Sales INT default 0,
+	Description VARCHAR(255)
 );
 
-CREATE TABLE Regular_Users (
-    RE_Id INT PRIMARY KEY,
-	L_Id INT,
-    FOREIGN KEY (RE_Id) REFERENCES Users(Id),
-	FOREIGN KEY (L_Id) REFERENCES G_Library(L_Id)
+select * from games
+
+delete from games where G_Id = 14
+
+
+
+select * from Games
+
+Create table G_Genre(
+   G_Id INT,
+   Genre1 varchar(10),
+   Genre2 varchar(10),
+   Genre3 varchar(10)
+   FOREIGN KEY (G_Id) REFERENCES Games(G_Id)
+
+);
+
+insert into G_Genre(G_Id,Genre1) values(5,'Action');
+insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(2,'Action','Adventure','Sci-fi');
+insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(7,'Action','Adventure','Sci-fi');
+
+delete from G_Genre where G_Id = 6
+
+select * from G_genre
+delete from Games_Library 
+
+
+Create Table Games_Library(
+	Id INT,
+	G_Id INT,
+	FOREIGN KEY (G_Id) REFERENCES Games(G_Id),
+	FOREIGN KEY (Id) REFERENCES Users(Id)
+
 );
 
 
+select * from Games_Library
 
-CREATE TABLE Dev_Users (
-    D_Id INT PRIMARY KEY,
-	L_Id INT,
-    FOREIGN KEY (D_Id) REFERENCES Users(Id),
-	FOREIGN KEY (L_Id) REFERENCES G_Library(L_Id)
+Games_Library
+
+
+CREATE TABLE Friends(
+	F_ID INT,
+	ID INT,
+	FOREIGN KEY (ID) REFERENCES Users(Id),
+	FOREIGN KEY (F_ID) REFERENCES Users(Id),
 );
-
-
 
 
 
@@ -50,35 +93,35 @@ SELECT U.*, D.*
 FROM Users U
 JOIN Dev_Users D ON U.Id = D.D_Id;
 
-CREATE TABLE Games (
-    G_Id INT PRIMARY KEY IDENTITY(1,1),
-    G_Title VARCHAR(20),
-    G_Price FLOAT(7),
-    G_ReleaseDate DATE,
-    G_Size FLOAT(5),
-    Image VARCHAR(255), 
-    D_Id INT,
-    FOREIGN KEY (D_Id) REFERENCES Dev_Users(D_Id)
-);
+select * 
+from users
+
+select * from Games_Library
+delete from Games_Library where Id =3
+
+INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
+VALUES ('Mortal Kombat', 59.99, '2015-4-7', 25.5, 'Mortal_Kombat.png', 2);
+INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
+VALUES ('Titanfall', 49.99, '2016-4-7', 25.5, 'Titanfall2.jpg', 5);
+INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
+VALUES ('Injustice', 69.99, '2017-4-7', 50.5, 'Resources\Game_Images\Injustice.jpg', 5);
+INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
+VALUES ('Sonic', 39.99, '2003-4-7', 10.5, 'Resources\Game_Images\Sonic.jpg', 2);
 
 
-drop table Games
-
-Create Table Library_Games(
-	L_Id INT,
-	G_Id INT,
-	FOREIGN KEY (L_Id) REFERENCES G_Library(L_Id),
-	FOREIGN KEY (G_Id) REFERENCES Games(G_Id)
-
-);
-
-INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, D_Id)
-VALUES ('Mortal Kombat', 59.99, '2015-4-7', 25.5, 'Resources/Game_Images/Mortal_Kombat.png', 2);
-
-Insert into Library_Games(L_Id,G_Id)
-Values(1,1)
+select * from Games
+delete from games where G_Id = 6
 
 
 
+--CREATE TABLE Dev_Users (
+   -- D_Id INT PRIMARY KEY,
+   -- FOREIGN KEY (D_Id) REFERENCES Users(Id)
+--);
+
+--CREATE TABLE Regular_Users (
+ --   RE_Id INT PRIMARY KEY,
+ --   FOREIGN KEY (RE_Id) REFERENCES Users(Id)
+--);
 
 

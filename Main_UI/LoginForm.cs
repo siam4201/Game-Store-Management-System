@@ -14,7 +14,7 @@ namespace Main_UI
 {
     public partial class LoginForm : Form
     {
-        SqlConnection Con;
+        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
         public LoginForm()
         {
             InitializeComponent();
@@ -75,14 +75,14 @@ namespace Main_UI
 
         private bool ValidateLogin(string username, string password)
         {
-            
+
             string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username AND Password = @Password";
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             using (SqlCommand cmd = new SqlCommand(query, Con))
             {
                 cmd.Parameters.AddWithValue("@Username", username);
-                cmd.Parameters.AddWithValue("@Password", password); 
+                cmd.Parameters.AddWithValue("@Password", password);
 
                 try
                 {
@@ -100,6 +100,36 @@ namespace Main_UI
             }
         }
 
+
+        public int findid(string username)
+        {
+            string query = "SELECT Id FROM Users WHERE Username = @Username";
+            string Id = "0";
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            {
+                Con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, Con))
+                {
+                    cmd.Parameters.AddWithValue("@Username", username);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+
+                            Id = reader["Id"].ToString();
+
+
+                        }
+                    }
+
+
+                }
+            }
+
+            return Int32.Parse(Id);
+        }
+       
+
         private void login_btn_Click(object sender, EventArgs e)
         {
             string username = login_username.Text.Trim();
@@ -112,20 +142,20 @@ namespace Main_UI
                 return;
             }
 
-            if (!username.Equals("Admin"))
+            if (!username.ToUpper().Equals("ADMIN"))
             {
                 if (ValidateLogin(username, password))
                 {
                     if (!checkBox1.Checked)
                     {
-                        User_Library UL = new User_Library(username);
+                        User_Library UL = new User_Library(findid(username));
                         UL.Show();
                         this.Hide();
                     }
 
                     else 
                     {
-                        Dev_Form DF = new Dev_Form(username);
+                        Dev_Form DF = new Dev_Form(findid(username));
                         DF.Show();
                         this.Hide();
                     }

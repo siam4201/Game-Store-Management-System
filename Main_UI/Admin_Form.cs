@@ -23,5 +23,10 @@ namespace Main_UI
             LF.Show();
             this.Hide();
         }
+
+        private void Games_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

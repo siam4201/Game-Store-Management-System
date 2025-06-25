@@ -7,19 +7,31 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data;
+using Microsoft.Data.SqlClient;
 
 namespace Main_UI
 {
     public partial class Library_List : UserControl
     {
+        public event MouseEventHandler ControlClicked;
         public Library_List()
         {
             InitializeComponent();
+
+            this.MouseClick += MyUserControl_MouseClick;
+
+            
+            foreach (Control child in this.Controls)
+            {
+                child.MouseClick += MyUserControl_MouseClick;
+            }
         }
         #region Properties
         private Image _icon;
         private String _name;
 
+        
 
         [Category("Custom Prop")]
         public String GameName
@@ -33,5 +45,14 @@ namespace Main_UI
         {
 
         }
+
+        private void MyUserControl_MouseClick(object sender, MouseEventArgs e)
+        {
+
+            ControlClicked?.Invoke(this, e);
+        }
+
+      
+       
     }
 }

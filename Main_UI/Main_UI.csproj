@@ -169,6 +169,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Add_Fund.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Add_Fund.Designer.cs">
+      <DependentUpon>Add_Fund.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Add_Games.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Add_Games.Designer.cs">
+      <DependentUpon>Add_Games.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admin_Form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -180,6 +192,12 @@
     </Compile>
     <Compile Include="Dev_Form.Designer.cs">
       <DependentUpon>Dev_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dev_Game_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Dev_Game_List.Designer.cs">
+      <DependentUpon>Dev_Game_List.cs</DependentUpon>
     </Compile>
     <Compile Include="Dev_Registration.cs">
       <SubType>Form</SubType>
@@ -231,6 +249,11 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Resource1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource1.resx</DependentUpon>
+    </Compile>
     <Compile Include="Users_List.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -249,11 +272,20 @@
     <Compile Include="RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Add_Fund.resx">
+      <DependentUpon>Add_Fund.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Add_Games.resx">
+      <DependentUpon>Add_Games.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admin_Form.resx">
       <DependentUpon>Admin_Form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dev_Form.resx">
       <DependentUpon>Dev_Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dev_Game_List.resx">
+      <DependentUpon>Dev_Game_List.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dev_Registration.resx">
       <DependentUpon>Dev_Registration.cs</DependentUpon>
@@ -289,6 +321,10 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Resource1.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Users_List.resx">
       <DependentUpon>Users_List.cs</DependentUpon>
     </EmbeddedResource>
@@ -318,6 +354,12 @@
   <ItemGroup>
     <Content Include="Resources\1 %282%29.png" />
     <Content Include="Resources\game-icon-png-4480-Picsart-BackgroundRemover.png" />
+    <Content Include="Resources\Game_Images\Sonic.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Game_Images\Injustice.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\Game_Images\Mortal_Kombat.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -330,7 +372,9 @@
     <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-021.jpg" />
     <Content Include="Resources\Game_Images\tu-bui-titanfall-box-cover-0212.jpg" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Resources\Profile_Picture\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Microsoft.Data.SqlClient.SNI.6.0.2\build\net462\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('..\packages\Microsoft.Data.SqlClient.SNI.6.0.2\build\net462\Microsoft.Data.SqlClient.SNI.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -155,6 +155,7 @@
             this.login_username.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.login_username.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.login_username.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.login_username.ForeColor = System.Drawing.Color.White;
             this.login_username.Location = new System.Drawing.Point(327, 152);
             this.login_username.Margin = new System.Windows.Forms.Padding(2);
             this.login_username.Name = "login_username";
@@ -166,6 +167,7 @@
             this.login_password.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.login_password.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.login_password.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.login_password.ForeColor = System.Drawing.Color.White;
             this.login_password.Location = new System.Drawing.Point(327, 215);
             this.login_password.Margin = new System.Windows.Forms.Padding(2);
             this.login_password.Name = "login_password";

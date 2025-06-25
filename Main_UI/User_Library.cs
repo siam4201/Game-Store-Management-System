@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.UI;
 using System.Windows.Forms;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
@@ -15,12 +16,37 @@ namespace Main_UI
     
     public partial class User_Library : Form
     {
-        SqlConnection Con;
-        private string username;
-        public User_Library(string username)
+        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+        private int userid;
+        public User_Library(int userid)
         {
             InitializeComponent();
-            this.username = username;
+            this.userid = userid;
+            LoadGames();
+            loaduser();
+        }
+
+        public void loaduser()
+        {
+            string query = @"SELECT Wallet, ProfilePicturePath FROM Users WHERE Id = @Id";
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            {
+                Con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, Con))
+                {
+                    cmd.Parameters.AddWithValue("@Id", userid);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            label4.Text = "$" + reader["Wallet"].ToString();
+
+                            pictureBox3.Image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                        }
+                    }
+                }
+
+            }
         }
 
         private void LoadGames()
@@ -31,28 +57,115 @@ namespace Main_UI
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
             {
                 Con.Open();
-                string query = "SELECT G_Title, G_Price, Image, G_ReleaseDate FROM Games";
+                string query = "SELECT GL.G_Id from Games_Library GL where GL.Id = @UserID";
                 SqlCommand cmd = new SqlCommand(query, Con);
+                cmd.Parameters.AddWithValue("@UserID",userid);
+                List<int> gameIds = new List<int>();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        string title = reader["G_Title"].ToString();
-                        string price = reader["G_Price"].ToString();
-                        string imagePath = reader["Image"].ToString();
-                        string Release_Date = reader["G_ReleaseDate"].ToString();
-
-
-
-                        Games_List gameslist2 = new Games_List();
-                        gameslist2.Icon = Image.FromFile(@imagePath);
-                        gameslist2.GameName = title;
-                        gameslist2.Price = price;
-                        gameslist2.ReleaseDate = Release_Date;
-
-                        flowLayoutPanel1.Controls.Add(gameslist2);
+                        string id = reader["G_Id"].ToString();
+                        gameIds.Add(Int32.Parse(id));
                     }
+                }
+
+                string query2 = "SELECT G_Title,Image from Games where G_Id = @GamesID";
+                SqlCommand secondcmd = new SqlCommand(query2, Con);
+
+                foreach (int gameId in gameIds)
+                {
+                    secondcmd.Parameters.Clear();
+                    secondcmd.Parameters.AddWithValue("@GamesID", gameId);
+                    using (SqlDataReader reader = secondcmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string title = reader["G_Title"].ToString();
+                            string image = reader["Image"].ToString();
+
+
+                            Library_List ll = new Library_List();
+                            ll.GameName = title;
+                            ll.Icon = Image.FromFile(image);
+                            ll.Tag = gameId.ToString();
+                            ll.ControlClicked += ll_ControlClicked;
+                            flowLayoutPanel1.Controls.Add(ll);
+                        }
+                        
+                    }
+                }
+
+            }
+        }
+
+        private void ll_ControlClicked(object sender, MouseEventArgs e)
+        {
+            Library_List clickedControl = sender as Library_List;
+            string tag = clickedControl?.Tag?.ToString();
+
+            string image;
+            string date;
+            string description;
+            string genre1;
+            string genre2;
+            string genre3;
+
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            {
+                Con.Open();
+                string query = "SELECT G.Image, G.G_Releasedate, G.Description, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
+                SqlCommand cmd = new SqlCommand(query, Con);
+                cmd.Parameters.AddWithValue("@G_Id", Convert.ToInt32(tag));
+                List<int> gameIds = new List<int>();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        image = reader["Image"].ToString();
+                        pictureBox1.Image = Image.FromFile(image);
+                        date = reader["G_Releasedate"].ToString();
+                        label3.Text = date;
+                        description = reader["Description"].ToString();
+                        textBox1.Text = description;
+                        genre1 = reader["Genre1"].ToString();
+                        lbl_tag3.Text = genre1;
+
+                        if (!string.IsNullOrEmpty(reader["Genre2"].ToString()))
+                        {
+                            genre2 = reader["Genre2"].ToString();
+                            label1.Text = genre2;
+                            label1.BackColor = Color.FromArgb(76, 92, 104);
+                            label1.ForeColor = Color.FromArgb(197, 195, 198);
+                        }
+                        else
+                        {
+                            genre2 = null;
+                            label1.BackColor = Color.FromArgb(70, 73, 76);
+                            label1.ForeColor = Color.FromArgb(70, 73, 76);
+                        }
+
+                        if (!string.IsNullOrEmpty(reader["Genre3"].ToString()))
+                        {
+                            genre3 = reader["Genre3"].ToString();
+                            label2.Text = genre3;
+                            label2.BackColor = Color.FromArgb(76, 92, 104);
+                            label2.ForeColor = Color.FromArgb(197, 195, 198);
+                        }
+                        else
+                        {
+                            genre3 = null;
+                            label2.BackColor = Color.FromArgb(70, 73, 76);
+                            label2.ForeColor = Color.FromArgb(70, 73, 76);
+                        }
+
+                        
+
+
+                    }
+
                 }
             }
         }
@@ -63,7 +176,7 @@ namespace Main_UI
 
         private void button11_Click(object sender, EventArgs e)
         {
-            Form1 F1 = new Form1(username);
+            Form1 F1 = new Form1(userid);
             F1.Show();
             this.Hide();
         }
@@ -79,6 +192,23 @@ namespace Main_UI
         }
 
         private void button16_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Add_Fund af = new Add_Fund(userid);
+            af.Show();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            loaduser();
+            LoadGames();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
         {
 
         }
