@@ -12,6 +12,8 @@ using Microsoft.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
 using System.Runtime.InteropServices;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
+using static TheArtOfDevHtmlRenderer.Adapters.RGraphicsPath;
 
 namespace Main_UI
 {
@@ -39,13 +41,17 @@ namespace Main_UI
         SqlConnection Con ; //Laptop Change
         public Form1(int userID)
         {
+            
             this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.userID = userID;
             loaduser();
             LoadGames();
             button();
-            
+            best_seller();
+
+
+
         }
 
         private void DragArea_MouseDown(object sender, MouseEventArgs e)
@@ -337,6 +343,70 @@ namespace Main_UI
                     }
                 }
             }
+        }
+
+        public void best_seller()
+        {
+            string query = @"SELECT TOP 1 G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
+             GR.Genre1, GR.Genre2, GR.Genre3
+FROM Games G
+JOIN G_Genre GR ON GR.G_Id = G.G_Id
+WHERE G.G_Flag = 'T'
+ORDER BY G.Sales DESC, G.G_Id ASC; ";
+
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+            {
+                Con.Open();
+
+                using (SqlCommand cmd = new SqlCommand(query, Con))
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+
+
+                        label3.Text = reader["G_Title"].ToString();
+                           
+                           pictureBox1.Image = Image.FromFile(reader["Image"].ToString());
+                        Console.WriteLine("Genre1: " + reader["Genre1"]);
+                        Console.WriteLine("Genre2: " + reader["Genre2"]);
+                        Console.WriteLine("Genre3: " + reader["Genre3"]);
+
+
+                        if (!string.IsNullOrEmpty(reader["Genre1"].ToString()))
+                        {
+                            label4.Text = reader["Genre1"].ToString();
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(reader["Genre2"].ToString()))
+                        {
+                            label5.Text = reader["Genre2"].ToString();
+                        }
+                        else 
+                        {
+                            label5.Text = "\0";
+                            label5.BackColor = Color.FromArgb(70, 73, 76);
+                            label5.ForeColor = Color.FromArgb(70, 73, 76);
+                        }
+                        if (!string.IsNullOrWhiteSpace(reader["Genre3"].ToString()))
+                        {
+                            label6.Text = reader["Genre3"].ToString();
+                        }
+                        else 
+                        {
+                            label6.Text = "\0";
+                            label6.BackColor = Color.FromArgb(70, 73, 76);
+                            label6.ForeColor = Color.FromArgb(70, 73, 76);
+                        }
+
+                        
+                            
+                    }
+                }
+                
+            }
+            
+
         }
 
         private void button7_Click(object sender, EventArgs e)

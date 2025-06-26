@@ -11,6 +11,8 @@
 	Ban Char(1) default 'T'
 );
 
+
+
 INSERT INTO Users (UserName, Email, Password, Hint, ProfilePicturePath, userType)
 VALUES 
 ('AliceUser', 'alice@example.com', 'pass1234', 'Pet name?', 'path/alice.jpg', 'User'),
@@ -37,6 +39,7 @@ CREATE TABLE Games (
 	G_Flag Char(1) default 'T'
 );
 
+
 INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id, Description)
 VALUES 
 ('Space War', 19.99, '2023-05-10', 2.5, 'img/spacewar.jpg', 3, 'A sci-fi shooter game.'),
@@ -57,6 +60,7 @@ INSERT INTO G_Genre (G_Id, Genre1, Genre2, Genre3)
 VALUES 
 (1, 'Sci-fi', 'FPS', NULL),
 (2, 'Puzzle', 'Adventure', 'Action');
+
 
 
 Create Table Games_Library(
@@ -81,6 +85,7 @@ CREATE TABLE Friends(
 	M_Last_Text varchar(MAX),
 	U_Last_Text varchar(MAX)
 );
+
 
 INSERT INTO Friends (F_ID, U_ID, M_Last_Text, U_Last_Text)
 VALUES 
