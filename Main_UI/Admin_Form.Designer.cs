@@ -32,9 +32,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
             this.Sales = new System.Windows.Forms.Button();
-            this.Reports = new System.Windows.Forms.Button();
             this.Users = new System.Windows.Forms.Button();
             this.Games = new System.Windows.Forms.Button();
             this.SuspendLayout();
@@ -87,44 +85,19 @@
             this.label1.TabIndex = 31;
             this.label1.Text = "Admin Dashboard";
             // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Pixelify Sans", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button5.Location = new System.Drawing.Point(523, 276);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(192, 73);
-            this.button5.TabIndex = 30;
-            this.button5.Text = "Announcement\'s";
-            this.button5.UseVisualStyleBackColor = false;
-            // 
             // Sales
             // 
             this.Sales.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
             this.Sales.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Sales.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Sales.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.Sales.Location = new System.Drawing.Point(816, 354);
+            this.Sales.Location = new System.Drawing.Point(769, 287);
             this.Sales.Name = "Sales";
             this.Sales.Size = new System.Drawing.Size(154, 62);
             this.Sales.TabIndex = 29;
             this.Sales.Text = "Sales";
             this.Sales.UseVisualStyleBackColor = false;
-            // 
-            // Reports
-            // 
-            this.Reports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
-            this.Reports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.Reports.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Reports.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.Reports.Location = new System.Drawing.Point(816, 215);
-            this.Reports.Name = "Reports";
-            this.Reports.Size = new System.Drawing.Size(154, 62);
-            this.Reports.TabIndex = 28;
-            this.Reports.Text = "Reports";
-            this.Reports.UseVisualStyleBackColor = false;
+            this.Sales.Click += new System.EventHandler(this.Sales_Click);
             // 
             // Users
             // 
@@ -132,12 +105,13 @@
             this.Users.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.Users.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Users.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.Users.Location = new System.Drawing.Point(269, 215);
+            this.Users.Location = new System.Drawing.Point(365, 208);
             this.Users.Name = "Users";
             this.Users.Size = new System.Drawing.Size(154, 62);
             this.Users.TabIndex = 27;
             this.Users.Text = "Manage Users";
             this.Users.UseVisualStyleBackColor = false;
+            this.Users.Click += new System.EventHandler(this.Users_Click);
             // 
             // Games
             // 
@@ -146,7 +120,7 @@
             this.Games.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Games.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.Games.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.Games.Location = new System.Drawing.Point(269, 354);
+            this.Games.Location = new System.Drawing.Point(365, 355);
             this.Games.Name = "Games";
             this.Games.Size = new System.Drawing.Size(154, 62);
             this.Games.TabIndex = 26;
@@ -164,9 +138,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button6);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.button5);
             this.Controls.Add(this.Sales);
-            this.Controls.Add(this.Reports);
             this.Controls.Add(this.Users);
             this.Controls.Add(this.Games);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -183,9 +155,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button Sales;
-        private System.Windows.Forms.Button Reports;
         private System.Windows.Forms.Button Users;
         private System.Windows.Forms.Button Games;
     }

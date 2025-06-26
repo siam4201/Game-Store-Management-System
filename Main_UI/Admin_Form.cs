@@ -26,7 +26,20 @@ namespace Main_UI
 
         private void Games_Click(object sender, EventArgs e)
         {
+            Add_Games ag = new Add_Games();
+            ag.Show();
+        }
 
+        private void Sales_Click(object sender, EventArgs e)
+        {
+            Sales s = new Sales();
+            s.Show();
+        }
+
+        private void Users_Click(object sender, EventArgs e)
+        {
+            Manage_Users manage_Users = new Manage_Users();
+            manage_Users.Show();
         }
     }
 }

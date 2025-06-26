@@ -16,7 +16,7 @@ namespace Main_UI
     
     public partial class User_Library : Form
     {
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False");
         private int userid;
         public User_Library(int userid)
         {
@@ -29,7 +29,7 @@ namespace Main_UI
         public void loaduser()
         {
             string query = @"SELECT Wallet, ProfilePicturePath FROM Users WHERE Id = @Id";
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, Con))
@@ -54,7 +54,7 @@ namespace Main_UI
             flowLayoutPanel1.Controls.Clear(); // Clear existing controls
 
 
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 string query = "SELECT GL.G_Id from Games_Library GL where GL.Id = @UserID";
@@ -71,7 +71,7 @@ namespace Main_UI
                     }
                 }
 
-                string query2 = "SELECT G_Title,Image from Games where G_Id = @GamesID";
+                string query2 = "SELECT G_Title,Image from Games where G_Id = @GamesID AND G_Flag = 'T'";
                 SqlCommand secondcmd = new SqlCommand(query2, Con);
 
                 foreach (int gameId in gameIds)
@@ -112,7 +112,7 @@ namespace Main_UI
             string genre2;
             string genre3;
 
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 string query = "SELECT G.Image, G.G_Releasedate, G.Description, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
@@ -143,8 +143,8 @@ namespace Main_UI
                         else
                         {
                             genre2 = null;
-                            label1.BackColor = Color.FromArgb(70, 73, 76);
-                            label1.ForeColor = Color.FromArgb(70, 73, 76);
+                            label1.BackColor = Color.FromArgb(39, 63, 79);
+                            label1.ForeColor = Color.FromArgb(39, 63, 79);
                         }
 
                         if (!string.IsNullOrEmpty(reader["Genre3"].ToString()))
@@ -157,8 +157,8 @@ namespace Main_UI
                         else
                         {
                             genre3 = null;
-                            label2.BackColor = Color.FromArgb(70, 73, 76);
-                            label2.ForeColor = Color.FromArgb(70, 73, 76);
+                            label2.BackColor = Color.FromArgb(39, 63, 79);
+                            label2.ForeColor = Color.FromArgb(39, 63, 79);
                         }
 
                         
@@ -211,6 +211,24 @@ namespace Main_UI
         private void button3_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button3_Click_1(object sender, EventArgs e)
+        {
+            LoginForm loginForm = new LoginForm();  
+            loginForm.Show();
+            this.Hide();
+        }
+
+        private void button17_Click(object sender, EventArgs e)
+        {
+            Friends_Tab ft = new Friends_Tab(userid);
+            ft.Show();
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

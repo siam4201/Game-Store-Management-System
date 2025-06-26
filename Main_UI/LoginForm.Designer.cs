@@ -171,6 +171,7 @@
             this.login_password.Location = new System.Drawing.Point(327, 215);
             this.login_password.Margin = new System.Windows.Forms.Padding(2);
             this.login_password.Name = "login_password";
+            this.login_password.PasswordChar = '*';
             this.login_password.Size = new System.Drawing.Size(225, 20);
             this.login_password.TabIndex = 6;
             this.login_password.TextChanged += new System.EventHandler(this.textBox2_TextChanged_1);

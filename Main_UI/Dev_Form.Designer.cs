@@ -32,7 +32,6 @@
             this.label2 = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
             this.Sales = new System.Windows.Forms.Button();
             this.Games = new System.Windows.Forms.Button();
             this.SuspendLayout();
@@ -85,19 +84,6 @@
             this.label1.TabIndex = 40;
             this.label1.Text = "Developer Dashboard";
             // 
-            // button5
-            // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.Font = new System.Drawing.Font("Pixelify Sans", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button5.Location = new System.Drawing.Point(523, 276);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(192, 73);
-            this.button5.TabIndex = 39;
-            this.button5.Text = "Announcement\'s";
-            this.button5.UseVisualStyleBackColor = false;
-            // 
             // Sales
             // 
             this.Sales.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
@@ -110,6 +96,7 @@
             this.Sales.TabIndex = 38;
             this.Sales.Text = "Sales";
             this.Sales.UseVisualStyleBackColor = false;
+            this.Sales.Click += new System.EventHandler(this.Sales_Click);
             // 
             // Games
             // 
@@ -136,7 +123,6 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button6);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.button5);
             this.Controls.Add(this.Sales);
             this.Controls.Add(this.Games);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -154,7 +140,6 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button Sales;
         private System.Windows.Forms.Button Games;
     }

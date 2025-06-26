@@ -4,23 +4,19 @@
 	Email varchar(30),
 	Password varchar(16),
 	Hint varchar(30),
-	Flag Char(1),
+	Flag Char(1) default 'T',
 	ProfilePicturePath VARCHAR(255),
 	userType Varchar(20),
-	Wallet Float default 0
+	Wallet Float default 0,
+	Ban Char(1) default 'T'
 );
 
 
 
-select * from Users
+select * from users
 
-update Users set wallet = 0
+update Users set ProfilePicturePath = 'C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\Pancake.jpg' where Id = 2
 
-update Users set ProfilePicturePath = 'C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\Pancake.jpg' where Id = 3
-
-
-INSERT INTO Users (UserName, Email, Password, Hint, Flag,userType, ProfilePicturePath)
-VALUES ('dev_user1', 'dev1@example.com', 'securepass123', 'first pet name', 'T','User', 'C:\images\dev1.jpg');
 
 CREATE TABLE Games (
     G_Id INT PRIMARY KEY IDENTITY(1,1),
@@ -32,16 +28,13 @@ CREATE TABLE Games (
     Id INT,
     FOREIGN KEY (Id) REFERENCES Users(Id),
 	Sales INT default 0,
-	Description VARCHAR(255)
+	Description VARCHAR(255),
+	G_Flag Char(1) default 'T'
 );
 
 select * from games
 
-delete from games where G_Id = 14
-
-
-
-select * from Games
+update games set G_flag = 'T' where G_Id IN(1,2,5,7,11,15)
 
 Create table G_Genre(
    G_Id INT,
@@ -56,10 +49,6 @@ insert into G_Genre(G_Id,Genre1) values(5,'Action');
 insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(2,'Action','Adventure','Sci-fi');
 insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(7,'Action','Adventure','Sci-fi');
 
-delete from G_Genre where G_Id = 6
-
-select * from G_genre
-delete from Games_Library 
 
 
 Create Table Games_Library(
@@ -73,31 +62,24 @@ Create Table Games_Library(
 
 select * from Games_Library
 
-Games_Library
+
 
 
 CREATE TABLE Friends(
 	F_ID INT,
-	ID INT,
-	FOREIGN KEY (ID) REFERENCES Users(Id),
+	U_ID INT,
 	FOREIGN KEY (F_ID) REFERENCES Users(Id),
+	FOREIGN KEY (U_ID) REFERENCES Users(Id),
+	M_Last_Text varchar(MAX),
+	U_Last_Text varchar(MAX)
 );
 
+select * from users
+
+insert into Friends(F_ID,U_ID,M_Last_Text,U_Last_Text) values('4','3','Hello','Hello')
+insert into Friends(F_ID,U_ID,M_Last_Text,U_Last_Text) values('3','4','Hello','Hello')
 
 
-SELECT U.*, R.*
-FROM Users U
-JOIN Regular_Users R ON U.Id = R.RE_Id;
-
-SELECT U.*, D.*
-FROM Users U
-JOIN Dev_Users D ON U.Id = D.D_Id;
-
-select * 
-from users
-
-select * from Games_Library
-delete from Games_Library where Id =3
 
 INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
 VALUES ('Mortal Kombat', 59.99, '2015-4-7', 25.5, 'Mortal_Kombat.png', 2);

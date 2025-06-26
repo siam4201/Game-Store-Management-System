@@ -169,6 +169,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Add_friends.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Add_friends.Designer.cs">
+      <DependentUpon>Add_friends.cs</DependentUpon>
+    </Compile>
     <Compile Include="Add_Fund.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -211,6 +217,24 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Friend_Text.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Friend_Text.Designer.cs">
+      <DependentUpon>Friend_Text.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Friends_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Friends_List.Designer.cs">
+      <DependentUpon>Friends_List.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Friends_Tab.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Friends_Tab.Designer.cs">
+      <DependentUpon>Friends_Tab.cs</DependentUpon>
+    </Compile>
     <Compile Include="Games_List.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -235,17 +259,11 @@
     <Compile Include="LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Manage_games.cs">
+    <Compile Include="Manage_Users.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Manage_games.Designer.cs">
-      <DependentUpon>Manage_games.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Manage_users.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Manage_users.Designer.cs">
-      <DependentUpon>Manage_users.cs</DependentUpon>
+    <Compile Include="Manage_Users.Designer.cs">
+      <DependentUpon>Manage_Users.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -253,6 +271,18 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resource1.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Sales.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Sales.Designer.cs">
+      <DependentUpon>Sales.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sales_Report.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Sales_Report.Designer.cs">
+      <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
     <Compile Include="Users_List.cs">
       <SubType>UserControl</SubType>
@@ -272,6 +302,9 @@
     <Compile Include="RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Add_friends.resx">
+      <DependentUpon>Add_friends.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Add_Fund.resx">
       <DependentUpon>Add_Fund.cs</DependentUpon>
     </EmbeddedResource>
@@ -293,6 +326,15 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Friend_Text.resx">
+      <DependentUpon>Friend_Text.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Friends_List.resx">
+      <DependentUpon>Friends_List.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Friends_Tab.resx">
+      <DependentUpon>Friends_Tab.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Games_List.resx">
       <DependentUpon>Games_List.cs</DependentUpon>
     </EmbeddedResource>
@@ -305,11 +347,8 @@
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Manage_games.resx">
-      <DependentUpon>Manage_games.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Manage_users.resx">
-      <DependentUpon>Manage_users.cs</DependentUpon>
+    <EmbeddedResource Include="Manage_Users.resx">
+      <DependentUpon>Manage_Users.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -324,6 +363,12 @@
     <EmbeddedResource Include="Resource1.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource1.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales.resx">
+      <DependentUpon>Sales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sales_Report.resx">
+      <DependentUpon>Sales_Report.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Users_List.resx">
       <DependentUpon>Users_List.cs</DependentUpon>

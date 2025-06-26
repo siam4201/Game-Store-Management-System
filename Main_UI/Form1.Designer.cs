@@ -32,6 +32,8 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel10 = new System.Windows.Forms.Panel();
+            this.button3 = new System.Windows.Forms.Button();
+            this.button18 = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.button17 = new System.Windows.Forms.Button();
@@ -52,10 +54,8 @@
             this.panel7 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.lbl_Name = new System.Windows.Forms.Label();
             this.button15 = new System.Windows.Forms.Button();
             this.button14 = new System.Windows.Forms.Button();
-            this.button13 = new System.Windows.Forms.Button();
             this.button12 = new System.Windows.Forms.Button();
             this.button10 = new System.Windows.Forms.Button();
             this.button9 = new System.Windows.Forms.Button();
@@ -63,8 +63,6 @@
             this.button7 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
             this.button6 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel10.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
@@ -106,6 +104,8 @@
             // panel10
             // 
             this.panel10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(73)))), ((int)(((byte)(76)))));
+            this.panel10.Controls.Add(this.button3);
+            this.panel10.Controls.Add(this.button18);
             this.panel10.Controls.Add(this.label8);
             this.panel10.Controls.Add(this.pictureBox3);
             this.panel10.Controls.Add(this.button17);
@@ -116,6 +116,38 @@
             this.panel10.Name = "panel10";
             this.panel10.Size = new System.Drawing.Size(1280, 63);
             this.panel10.TabIndex = 24;
+            // 
+            // button3
+            // 
+            this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
+            this.button3.FlatAppearance.BorderSize = 0;
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button3.Font = new System.Drawing.Font("Pixelify Sans", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.button3.Location = new System.Drawing.Point(725, 0);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(101, 30);
+            this.button3.TabIndex = 32;
+            this.button3.Text = "Refresh";
+            this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button3.UseVisualStyleBackColor = false;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // button18
+            // 
+            this.button18.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
+            this.button18.FlatAppearance.BorderSize = 0;
+            this.button18.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button18.Font = new System.Drawing.Font("Pixelify Sans", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.button18.Location = new System.Drawing.Point(833, 0);
+            this.button18.Name = "button18";
+            this.button18.Size = new System.Drawing.Size(108, 30);
+            this.button18.TabIndex = 31;
+            this.button18.Text = "Add Fund";
+            this.button18.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button18.UseVisualStyleBackColor = false;
+            this.button18.Click += new System.EventHandler(this.button18_Click);
             // 
             // label8
             // 
@@ -156,6 +188,7 @@
             this.button17.Text = "Friends";
             this.button17.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button17.UseVisualStyleBackColor = false;
+            this.button17.Click += new System.EventHandler(this.button17_Click);
             // 
             // button16
             // 
@@ -203,6 +236,7 @@
             this.pictureBox2.Size = new System.Drawing.Size(30, 30);
             this.pictureBox2.TabIndex = 7;
             this.pictureBox2.TabStop = false;
+            this.pictureBox2.Click += new System.EventHandler(this.pictureBox2_Click_1);
             // 
             // button5
             // 
@@ -223,6 +257,8 @@
             // 
             this.textBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(70)))), ((int)(((byte)(73)))), ((int)(((byte)(76)))));
             this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox1.Font = new System.Drawing.Font("Pixelify Sans", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBox1.ForeColor = System.Drawing.Color.White;
             this.textBox1.Location = new System.Drawing.Point(819, 271);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
@@ -337,10 +373,8 @@
             this.panel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
             this.panel7.Controls.Add(this.label2);
             this.panel7.Controls.Add(this.label1);
-            this.panel7.Controls.Add(this.lbl_Name);
             this.panel7.Controls.Add(this.button15);
             this.panel7.Controls.Add(this.button14);
-            this.panel7.Controls.Add(this.button13);
             this.panel7.Controls.Add(this.button12);
             this.panel7.Controls.Add(this.button10);
             this.panel7.Controls.Add(this.button9);
@@ -348,8 +382,6 @@
             this.panel7.Controls.Add(this.button7);
             this.panel7.Controls.Add(this.button4);
             this.panel7.Controls.Add(this.button6);
-            this.panel7.Controls.Add(this.button2);
-            this.panel7.Controls.Add(this.button1);
             this.panel7.Location = new System.Drawing.Point(82, 135);
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(223, 573);
@@ -359,7 +391,7 @@
             // 
             this.label2.Font = new System.Drawing.Font("Pixelify Sans", 15.75F, System.Drawing.FontStyle.Bold);
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
-            this.label2.Location = new System.Drawing.Point(6, 398);
+            this.label2.Location = new System.Drawing.Point(9, 249);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(214, 23);
             this.label2.TabIndex = 18;
@@ -369,21 +401,11 @@
             // 
             this.label1.Font = new System.Drawing.Font("Pixelify Sans", 15.75F, System.Drawing.FontStyle.Bold);
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
-            this.label1.Location = new System.Drawing.Point(6, 149);
+            this.label1.Location = new System.Drawing.Point(9, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(214, 23);
             this.label1.TabIndex = 17;
             this.label1.Text = "Genre";
-            // 
-            // lbl_Name
-            // 
-            this.lbl_Name.Font = new System.Drawing.Font("Pixelify Sans", 15.75F, System.Drawing.FontStyle.Bold);
-            this.lbl_Name.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(197)))), ((int)(((byte)(195)))), ((int)(((byte)(198)))));
-            this.lbl_Name.Location = new System.Drawing.Point(6, 16);
-            this.lbl_Name.Name = "lbl_Name";
-            this.lbl_Name.Size = new System.Drawing.Size(125, 23);
-            this.lbl_Name.TabIndex = 2;
-            this.lbl_Name.Text = "Your Tag";
             // 
             // button15
             // 
@@ -395,7 +417,7 @@
             this.button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button15.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button15.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button15.Location = new System.Drawing.Point(2, 505);
+            this.button15.Location = new System.Drawing.Point(5, 356);
             this.button15.Name = "button15";
             this.button15.Size = new System.Drawing.Size(104, 39);
             this.button15.TabIndex = 16;
@@ -414,7 +436,7 @@
             this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button14.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button14.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button14.Location = new System.Drawing.Point(3, 477);
+            this.button14.Location = new System.Drawing.Point(6, 311);
             this.button14.Name = "button14";
             this.button14.Size = new System.Drawing.Size(104, 39);
             this.button14.TabIndex = 15;
@@ -422,25 +444,6 @@
             this.button14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button14.UseVisualStyleBackColor = false;
             this.button14.Click += new System.EventHandler(this.button14_Click);
-            // 
-            // button13
-            // 
-            this.button13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button13.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.button13.FlatAppearance.BorderSize = 0;
-            this.button13.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button13.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button13.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button13.Location = new System.Drawing.Point(2, 454);
-            this.button13.Name = "button13";
-            this.button13.Size = new System.Drawing.Size(104, 39);
-            this.button13.TabIndex = 14;
-            this.button13.Text = "Top Sellers";
-            this.button13.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button13.UseVisualStyleBackColor = false;
-            this.button13.Click += new System.EventHandler(this.button13_Click);
             // 
             // button12
             // 
@@ -452,7 +455,7 @@
             this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button12.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button12.Location = new System.Drawing.Point(3, 424);
+            this.button12.Location = new System.Drawing.Point(6, 275);
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(104, 39);
             this.button12.TabIndex = 13;
@@ -471,7 +474,7 @@
             this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button10.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button10.Location = new System.Drawing.Point(3, 319);
+            this.button10.Location = new System.Drawing.Point(6, 170);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(155, 39);
             this.button10.TabIndex = 11;
@@ -490,7 +493,7 @@
             this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button9.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button9.Location = new System.Drawing.Point(3, 285);
+            this.button9.Location = new System.Drawing.Point(6, 136);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(155, 39);
             this.button9.TabIndex = 10;
@@ -509,7 +512,7 @@
             this.button8.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button8.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button8.Location = new System.Drawing.Point(3, 260);
+            this.button8.Location = new System.Drawing.Point(6, 111);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(155, 39);
             this.button8.TabIndex = 9;
@@ -528,7 +531,7 @@
             this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button7.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button7.Location = new System.Drawing.Point(2, 228);
+            this.button7.Location = new System.Drawing.Point(5, 79);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(104, 39);
             this.button7.TabIndex = 8;
@@ -547,7 +550,7 @@
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button4.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button4.Location = new System.Drawing.Point(3, 201);
+            this.button4.Location = new System.Drawing.Point(6, 52);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(112, 39);
             this.button4.TabIndex = 7;
@@ -566,7 +569,7 @@
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button6.Location = new System.Drawing.Point(3, 175);
+            this.button6.Location = new System.Drawing.Point(6, 26);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(104, 39);
             this.button6.TabIndex = 6;
@@ -574,44 +577,6 @@
             this.button6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button6.UseVisualStyleBackColor = false;
             this.button6.Click += new System.EventHandler(this.button6_Click);
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button2.Location = new System.Drawing.Point(3, 65);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(120, 39);
-            this.button2.TabIndex = 1;
-            this.button2.Text = "Adventure";
-            this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
-            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
-            this.button1.Location = new System.Drawing.Point(3, 40);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(104, 39);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "Action";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // Form1
             // 
@@ -638,15 +603,12 @@
 
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Button button6;
         private System.Windows.Forms.Button button10;
         private System.Windows.Forms.Button button9;
-        private System.Windows.Forms.Button button13;
         private System.Windows.Forms.Button button12;
         private System.Windows.Forms.Button button15;
         private System.Windows.Forms.Button button14;
@@ -655,7 +617,6 @@
         private System.Windows.Forms.Button button21;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label lbl_Name;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Panel panel9;
         private System.Windows.Forms.Label label7;
@@ -672,6 +633,8 @@
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button button18;
     }
 }
 

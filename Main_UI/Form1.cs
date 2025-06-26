@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -37,7 +38,7 @@ namespace Main_UI
         public void loaduser()
         {
             string query = @"SELECT Wallet, ProfilePicturePath FROM Users WHERE Id = @Id";
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, Con))
@@ -59,180 +60,11 @@ namespace Main_UI
 
        
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-            flowLayoutPanel1.Controls.Clear();
-            var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
-
-            string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
-                        GR.Genre1, GR.Genre2, GR.Genre3 
-                 FROM Games G 
-                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
-                  where Upper(GR.Genre1) = 'ADVENTURE' OR Upper(GR.Genre2) = 'ADVENTURE' OR Upper(GR.Genre3) = 'ADVENTURE'";
-
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
-            {
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
-                    }
-                }
-
-                // Step 2: Query each game's library status
-                foreach (var game in games)
-                {
-                    try
-                    {
-                        bool inLibrary = false;
-
-                        string libQuery = @"SELECT 1 
-                            FROM Users U 
-                            JOIN Games_Library GL ON GL.Id = U.Id 
-                            WHERE U.Id = @userID AND GL.G_Id = @GL_Id";
-
-                        using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
-                        {
-                            checkCmd.Parameters.AddWithValue("@userID", userID);
-                            checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
-
-                            using (SqlDataReader checkReader = checkCmd.ExecuteReader())
-                            {
-                                inLibrary = checkReader.HasRows;
-                            }
-                        }
-
-                        // Create and configure Games_List control
-                        Games_List gameslist = new Games_List(userID);
-                        gameslist.Icon = Image.FromFile(game.Image);
-                        gameslist.GameName = game.Title;
-                        gameslist.Price = game.Price;
-                        gameslist.ReleaseDate = game.ReleaseDate;
-
-                        if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
-                        if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
-
-                        if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
-
-                        if (inLibrary)
-                        {
-                            gameslist.Button1 = "Owned";
-                            gameslist.Button1Col = Color.DeepSkyBlue;
-                        }
-
-                        flowLayoutPanel1.Controls.Add(gameslist);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        // Optionally, log the error to the console or a file
-                        Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
-                    }
-                }
-            }
-        }
+        
 
         private void button6_Click(object sender, EventArgs e)
         {
-            flowLayoutPanel1.Controls.Clear();
-            var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
-
-            string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
-                        GR.Genre1, GR.Genre2, GR.Genre3 
-                 FROM Games G 
-                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
-                  where Upper(GR.Genre1) = 'ACTION' OR Upper(GR.Genre2) = 'ACTION' OR Upper(GR.Genre3) = 'ACTION'";
-
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
-            {
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
-                    }
-                }
-
-                foreach (var game in games)
-                {
-                    try
-                    {
-                        bool inLibrary = false;
-
-                        string libQuery = @"SELECT 1 
-                            FROM Users U 
-                            JOIN Games_Library GL ON GL.Id = U.Id 
-                            WHERE U.Id = @userID AND GL.G_Id = @GL_Id";
-
-                        using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
-                        {
-                            checkCmd.Parameters.AddWithValue("@userID", userID);
-                            checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
-
-                            using (SqlDataReader checkReader = checkCmd.ExecuteReader())
-                            {
-                                inLibrary = checkReader.HasRows;
-                            }
-                        }
-
-                        // Create and configure Games_List control
-                        Games_List gameslist = new Games_List(userID);
-                        gameslist.Icon = Image.FromFile(game.Image);
-                        gameslist.GameName = game.Title;
-                        gameslist.Price = game.Price;
-                        gameslist.ReleaseDate = game.ReleaseDate;
-
-                        if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
-                        if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
-
-                        if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
-
-                        if (inLibrary)
-                        {
-                            gameslist.Button1 = "Owned";
-                            gameslist.Button1Col = Color.DeepSkyBlue;
-                        }
-
-                        flowLayoutPanel1.Controls.Add(gameslist);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        // Optionally, log the error to the console or a file
-                        Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
-                    }
-                }
-            }
+            loadwithgenre("ACTION");
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
@@ -243,108 +75,15 @@ namespace Main_UI
 
         private void button1_Click(object sender, EventArgs e)
         {
-            flowLayoutPanel1.Controls.Clear();
-            var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
 
-            string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
-                        GR.Genre1, GR.Genre2, GR.Genre3 
-                 FROM Games G 
-                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
-                  where Upper(GR.Genre1) = 'ACTION' OR Upper(GR.Genre2) = 'ACTION' OR Upper(GR.Genre3) = 'ACTION'";
-
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
-            {
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
-                    }
-                }
-
-                foreach (var game in games)
-                {
-                    try
-                    {
-                        bool inLibrary = false;
-
-                        string libQuery = @"SELECT 1 
-                            FROM Users U 
-                            JOIN Games_Library GL ON GL.Id = U.Id 
-                            WHERE U.Id = @userID AND GL.G_Id = @GL_Id";
-
-                        using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
-                        {
-                            checkCmd.Parameters.AddWithValue("@userID", userID);
-                            checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
-
-                            using (SqlDataReader checkReader = checkCmd.ExecuteReader())
-                            {
-                                inLibrary = checkReader.HasRows;
-                            }
-                        }
-
-                        // Create and configure Games_List control
-                        Games_List gameslist = new Games_List(userID);
-                        gameslist.Icon = Image.FromFile(game.Image);
-                        gameslist.GameName = game.Title;
-                        gameslist.Price = game.Price;
-                        gameslist.ReleaseDate = game.ReleaseDate;
-
-                        if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
-                        if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
-
-                        if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
-
-                        if (inLibrary)
-                        {
-                            gameslist.Button1 = "Owned";
-                            gameslist.Button1Col = Color.DeepSkyBlue;
-                        }
-
-                        flowLayoutPanel1.Controls.Add(gameslist);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        // Optionally, log the error to the console or a file
-                        Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
-                    }
-                }
-            }
-
-        
-
-
+            loadwithgenre("ACTION");
         }
 
         public void button()
         {
 
 
-            button1.MouseEnter += (s, e) => button1.ForeColor = Color.FromArgb(197, 195, 198);
-            button1.MouseLeave += (s, e) => button1.ForeColor = Color.FromArgb(105, 129, 145);
-            //
-
-
-            button2.MouseEnter += (s, e) => button2.ForeColor = Color.FromArgb(197, 195, 198);
-            button2.MouseLeave += (s, e) => button2.ForeColor = Color.FromArgb(105, 129, 145);
-            //
-
+            
 
             button4.MouseEnter += (s, e) => button4.ForeColor = Color.FromArgb(197, 195, 198);
             button4.MouseLeave += (s, e) => button4.ForeColor = Color.FromArgb(105, 129, 145);
@@ -381,9 +120,7 @@ namespace Main_UI
             //
 
 
-            button13.MouseEnter += (s, e) => button13.ForeColor = Color.FromArgb(197, 195, 198);
-            button13.MouseLeave += (s, e) => button13.ForeColor = Color.FromArgb(105, 129, 145);
-            //
+            
 
 
             button14.MouseEnter += (s, e) => button14.ForeColor = Color.FromArgb(197, 195, 198);
@@ -397,7 +134,11 @@ namespace Main_UI
         }
         private void button4_Click(object sender, EventArgs e)
         {
+            loadwithgenre("ADVENTURE");
+        }
 
+        public void loadwithgenre(string loadgenre)
+        {
             flowLayoutPanel1.Controls.Clear();
             var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
 
@@ -405,31 +146,123 @@ namespace Main_UI
                         GR.Genre1, GR.Genre2, GR.Genre3 
                  FROM Games G 
                  JOIN G_Genre GR ON GR.G_Id = G.G_Id
-                  where Upper(GR.Genre1) = 'ADVENTURE' OR Upper(GR.Genre2) = 'ADVENTURE' OR Upper(GR.Genre3) = 'ADVENTURE'";
+                  where (Upper(GR.Genre1) = @loadgenre or Upper(GR.Genre2) = @loadgenre OR Upper(GR.Genre3) = @loadgenre) AND G_Flag = 'T'";
 
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
 
                 using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    while (reader.Read())
+                    cmd.Parameters.AddWithValue("@loadgenre", loadgenre);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
+                        while (reader.Read())
+                        {
+                            games.Add((
+                                Convert.ToInt32(reader["G_Id"]),
+                                reader["G_Title"].ToString(),
+                                reader["G_Price"].ToString(),
+                                reader["Image"].ToString(),
+                                reader["G_ReleaseDate"].ToString(),
+                                reader["Genre1"].ToString(),
+                                reader["Genre2"].ToString(),
+                                reader["Genre3"].ToString()
+                            ));
+                        }
                     }
                 }
 
-                // Step 2: Query each game's library status
+                foreach (var game in games)
+                {
+                    try
+                    {
+                        bool inLibrary = false;
+
+                        string libQuery = @"SELECT 1 
+                            FROM Users U 
+                            JOIN Games_Library GL ON GL.Id = U.Id 
+                            WHERE U.Id = @userID AND GL.G_Id = @GL_Id";
+
+                        using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
+                        {
+                            checkCmd.Parameters.AddWithValue("@userID", userID);
+                            checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
+
+                            using (SqlDataReader checkReader = checkCmd.ExecuteReader())
+                            {
+                                inLibrary = checkReader.HasRows;
+                            }
+                        }
+
+                        // Create and configure Games_List control
+                        Games_List gameslist = new Games_List(userID);
+                        gameslist.Icon = Image.FromFile(game.Image);
+                        gameslist.GameName = game.Title;
+                        gameslist.Price = game.Price;
+                        gameslist.ReleaseDate = game.ReleaseDate;
+
+                        if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
+                        if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
+                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+
+                        if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
+                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+
+                        if (inLibrary)
+                        {
+                            gameslist.Button1 = "Owned";
+                            gameslist.Button1Col = Color.DeepSkyBlue;
+                        }
+
+                        flowLayoutPanel1.Controls.Add(gameslist);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        // Optionally, log the error to the console or a file
+                        Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
+                    }
+                }
+            }
+        }
+
+        public void laodwithcategory(int price)
+        {
+            flowLayoutPanel1.Controls.Clear();
+            var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
+
+            string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
+                        GR.Genre1, GR.Genre2, GR.Genre3 
+                 FROM Games G 
+                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
+                  where G_Price <= @price AND G_Flag = 'T'";
+
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+            {
+                Con.Open();
+
+                using (SqlCommand cmd = new SqlCommand(query, Con))
+                {
+                    cmd.Parameters.AddWithValue("@price", price);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            games.Add((
+                                Convert.ToInt32(reader["G_Id"]),
+                                reader["G_Title"].ToString(),
+                                reader["G_Price"].ToString(),
+                                reader["Image"].ToString(),
+                                reader["G_ReleaseDate"].ToString(),
+                                reader["Genre1"].ToString(),
+                                reader["Genre2"].ToString(),
+                                reader["Genre3"].ToString()
+                            ));
+                        }
+                    }
+                }
+
                 foreach (var game in games)
                 {
                     try
@@ -486,109 +319,27 @@ namespace Main_UI
 
         private void button7_Click(object sender, EventArgs e)
         {
-            flowLayoutPanel1.Controls.Clear();
-            var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
-
-            string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
-                        GR.Genre1, GR.Genre2, GR.Genre3 
-                 FROM Games G 
-                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
-                  where Upper(GR.Genre1) = 'SCI-FI' or Upper(GR.Genre2) = 'SCI-FI' OR Upper(GR.Genre3) = 'SCI-FI'";
-
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
-            {
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
-                    }
-                }
-
-                foreach (var game in games)
-                {
-                    try
-                    {
-                        bool inLibrary = false;
-
-                        string libQuery = @"SELECT 1 
-                            FROM Users U 
-                            JOIN Games_Library GL ON GL.Id = U.Id 
-                            WHERE U.Id = @userID AND GL.G_Id = @GL_Id";
-
-                        using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
-                        {
-                            checkCmd.Parameters.AddWithValue("@userID", userID);
-                            checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
-
-                            using (SqlDataReader checkReader = checkCmd.ExecuteReader())
-                            {
-                                inLibrary = checkReader.HasRows;
-                            }
-                        }
-
-                        // Create and configure Games_List control
-                        Games_List gameslist = new Games_List(userID);
-                        gameslist.Icon = Image.FromFile(game.Image);
-                        gameslist.GameName = game.Title;
-                        gameslist.Price = game.Price;
-                        gameslist.ReleaseDate = game.ReleaseDate;
-
-                        if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
-                        if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
-
-                        if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
-
-                        if (inLibrary)
-                        {
-                            gameslist.Button1 = "Owned";
-                            gameslist.Button1Col = Color.DeepSkyBlue;
-                        }
-
-                        flowLayoutPanel1.Controls.Add(gameslist);
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        // Optionally, log the error to the console or a file
-                        Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
-                    }
-                }
-            }
+            loadwithgenre("SCI-FI");
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-
+            loadwithgenre("FPS");
         }
 
         private void button9_Click(object sender, EventArgs e)
         {
-
+            loadwithgenre("HORROR");
         }
 
         private void button10_Click(object sender, EventArgs e)
         {
-
+            loadwithgenre("Puzzle");
         }
 
         private void button12_Click(object sender, EventArgs e)
         {
-
+            laodwithcategory(0);
         }
 
         private void button13_Click(object sender, EventArgs e)
@@ -598,12 +349,12 @@ namespace Main_UI
 
         private void button14_Click(object sender, EventArgs e)
         {
-
+            laodwithcategory(30);
         }
 
         private void button15_Click(object sender, EventArgs e)
         {
-
+            laodwithcategory(10);
         }
 
         private void games_List1_Load(object sender, EventArgs e)
@@ -619,7 +370,8 @@ namespace Main_UI
         
         private void button5_Click(object sender, EventArgs e)
         {
-           
+            string Search = textBox1.Text.Trim();
+            search(Search);
         }
 
         
@@ -631,9 +383,10 @@ namespace Main_UI
             string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
                         GR.Genre1, GR.Genre2, GR.Genre3 
                  FROM Games G 
-                 JOIN G_Genre GR ON GR.G_Id = G.G_Id";
+                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
+                 where G_Flag = 'T'";
 
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open(); 
 
@@ -712,6 +465,108 @@ namespace Main_UI
         }
 
 
+        public void search(string Game_Name)
+        {
+            if (!string.IsNullOrEmpty(Game_Name))
+            {
+                flowLayoutPanel1.Controls.Clear();
+                var games = new List<(int G_Id, string Title, string Price, string Image, string ReleaseDate, string Genre1, string Genre2, string Genre3)>();
+
+                string query = @"SELECT G.G_Id, G.G_Title, G.G_Price, G.Image, G.G_ReleaseDate, 
+                        GR.Genre1, GR.Genre2, GR.Genre3 
+                 FROM Games G 
+                 JOIN G_Genre GR ON GR.G_Id = G.G_Id
+                 where G_Title LIKE @Game_Name AND G_Flag = 'T'";
+
+                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                {
+                    Con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    {
+                        cmd.Parameters.AddWithValue("@Game_Name", "%" +Game_Name + "%");
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                games.Add((
+                                    Convert.ToInt32(reader["G_Id"]),
+                                    reader["G_Title"].ToString(),
+                                    reader["G_Price"].ToString(),
+                                    reader["Image"].ToString(),
+                                    reader["G_ReleaseDate"].ToString(),
+                                    reader["Genre1"].ToString(),
+                                    reader["Genre2"].ToString(),
+                                    reader["Genre3"].ToString()
+                                ));
+                            }
+                        }
+                    }
+
+                    // Step 2: Query each game's library status
+                    foreach (var game in games)
+                    {
+                        try
+                        {
+                            bool inLibrary = false;
+
+                            string libQuery = @"SELECT 1 
+                            FROM Users U 
+                            JOIN Games_Library GL ON GL.Id = U.Id 
+                            WHERE U.ID = @userID AND GL.G_Id = @GL_Id";
+
+                            using (SqlCommand checkCmd = new SqlCommand(libQuery, Con))
+                            {
+                                checkCmd.Parameters.AddWithValue("@userID", userID);
+                                checkCmd.Parameters.AddWithValue("@GL_Id", game.G_Id);
+
+                                using (SqlDataReader checkReader = checkCmd.ExecuteReader())
+                                {
+                                    inLibrary = checkReader.HasRows;
+                                }
+                            }
+
+                            // Create and configure Games_List control
+                            Games_List gameslist = new Games_List(userID);
+                            gameslist.Icon = Image.FromFile(game.Image);
+                            gameslist.GameName = game.Title;
+                            gameslist.Price = game.Price;
+                            gameslist.ReleaseDate = game.ReleaseDate;
+
+                            if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
+                            if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
+                            else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+
+                            if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
+                            else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+
+                            if (inLibrary)
+                            {
+                                gameslist.Button1 = "Owned";
+                                gameslist.Button1Col = Color.DeepSkyBlue;
+                            }
+
+                            flowLayoutPanel1.Controls.Add(gameslist);
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Error loading game '{game.Title}' (ID: {game.G_Id}):\n{ex.Message}", "Game Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            // Optionally, log the error to the console or a file
+                            Console.WriteLine($"Error loading game '{game.Title}' (ID: {game.G_Id}): {ex.Message}");
+                        }
+                    }
+                }
+                loaduser();
+                textBox1.Text = "\0";
+            }
+
+            else 
+            {
+                LoadGames();
+            }
+        }
+
+
         private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
         {
             
@@ -726,12 +581,35 @@ namespace Main_UI
         {
             User_Library UL = new User_Library(userID);
             UL.Show();
-            this.Show();
+            this.Hide();
         }
 
         private void label8_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button18_Click(object sender, EventArgs e)
+        {
+            Add_Fund af = new Add_Fund(userID);
+            af.Show();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            loaduser();
+            LoadGames();
+        }
+
+        private void button17_Click(object sender, EventArgs e)
+        {
+            Friends_Tab ft = new Friends_Tab(userID);
+            ft.Show();
+        }
+
+        private void pictureBox2_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -12,10 +12,12 @@ namespace Main_UI
 {
     public partial class Users_List : UserControl
     {
+        public event MouseEventHandler ControlClicked;
 
         #region properties
         private string name;
         private string Ban_State;
+        private string Del_State;
         private Image icon;
 
 
@@ -24,8 +26,11 @@ namespace Main_UI
         { get { return name; } set { name = value; label1.Text = value; } }
 
         [Category("Custom Properties")]
-        public String gen_ban_state
+        public String get_ban_state
         { get { return Ban_State; } set { Ban_State = value; label2.Text = value; } }
+        [Category("Custom Properties")]
+        public String get_del_state
+        { get { return Del_State; } set { Del_State = value; label3.Text = value; } }
 
         [Category("Custom Prop")]
         public Image Icon
@@ -35,8 +40,21 @@ namespace Main_UI
         public Users_List()
         {
             InitializeComponent();
+
+            this.MouseClick += MyUserControl_MouseClick;
+
+
+            foreach (Control child in this.Controls)
+            {
+                child.MouseClick += MyUserControl_MouseClick;
+            }
         }
 
+        private void MyUserControl_MouseClick(object sender, MouseEventArgs e)
+        {
+
+            ControlClicked?.Invoke(this, e);
+        }
         private void label1_Click(object sender, EventArgs e)
         {
 

@@ -9,12 +9,13 @@ using System.Threading.Tasks;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Main_UI
 {
     public partial class LoginForm : Form
     {
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True");
+        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False");
         public LoginForm()
         {
             InitializeComponent();
@@ -62,7 +63,15 @@ namespace Main_UI
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
+            if (!login_showPass.Checked)
+            {
+                login_password.PasswordChar = '*';
+            }
 
+            else
+            {
+                login_password.PasswordChar = '\0';
+            }
         }
 
         private void login_registerBtn_Click(object sender, EventArgs e)
@@ -78,7 +87,7 @@ namespace Main_UI
 
             string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username AND Password = @Password";
 
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             using (SqlCommand cmd = new SqlCommand(query, Con))
             {
                 cmd.Parameters.AddWithValue("@Username", username);
@@ -105,7 +114,7 @@ namespace Main_UI
         {
             string query = "SELECT Id FROM Users WHERE Username = @Username";
             string Id = "0";
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, Con))
@@ -129,21 +138,75 @@ namespace Main_UI
             return Int32.Parse(Id);
         }
        
+        public string checkflag(string username)
+        {
+            char flag = 'F'; 
+            char ban = 'T'; 
+
+            using (SqlConnection con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+            {
+                string query = "SELECT Flag, Ban FROM Users WHERE UserName = @UserName";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@UserName", username);
+
+                    con.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            if (reader["Flag"] != DBNull.Value)
+                                flag = Convert.ToChar(reader["Flag"]);
+
+                            if (reader["Ban"] != DBNull.Value)
+                                ban = Convert.ToChar(reader["Ban"]);
+                        }
+                    }
+                }
+            }
+
+            if(flag == 'F')
+            {
+                return "Deleted";
+            }
+            else if(ban == 'T')
+            {
+                return "Banned";
+            }
+            else 
+            {
+                return "Allowd";
+            }
+
+        }
 
         private void login_btn_Click(object sender, EventArgs e)
         {
             string username = login_username.Text.Trim();
             string password = login_password.Text;
-
-
-            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
-            {
-                MessageBox.Show("Please enter both username and password.");
-                return;
-            }
+            string check = checkflag(username);
+            
 
             if (!username.ToUpper().Equals("ADMIN"))
             {
+                if (check == "Deleted")
+                {
+                    MessageBox.Show("Your account has been deleted.");
+                    return;
+                }
+
+                if (check == "Banned")
+                {
+                    MessageBox.Show("Your account has been Banned.");
+                    return;
+                }
+
+                if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+                {
+                    MessageBox.Show("Please enter both username and password.");
+                    return;
+                }
                 if (ValidateLogin(username, password))
                 {
                     if (!checkBox1.Checked)

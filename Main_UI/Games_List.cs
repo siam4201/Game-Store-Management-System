@@ -94,7 +94,7 @@ namespace Main_UI
             int Game_ID = 0;
             float game_cost = 0;
             float user_wallet = 0;
-            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=True"))
+            using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 Con.Open();
                 string query = "SELECT G.G_ID as Game_ID, G.G_Price, U.Id as U_ID, U.Wallet  FROM Games G JOIN Users U on U.Id = @userID where G.G_Title = @G_Title";

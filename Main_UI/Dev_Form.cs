@@ -34,7 +34,15 @@ namespace Main_UI
 
         private void Games_Click(object sender, EventArgs e)
         {
+            Add_Games ag = new Add_Games(userid);
+            ag.Show();
+            this.Hide();
+        }
 
+        private void Sales_Click(object sender, EventArgs e)
+        {
+            Sales sr = new Sales(userid);
+            Sales.Show();
         }
     }
 }

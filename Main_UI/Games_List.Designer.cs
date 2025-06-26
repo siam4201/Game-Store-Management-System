@@ -68,7 +68,7 @@
             this.lbl_name.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.lbl_name.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_name.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_name.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
+            this.lbl_name.ForeColor = System.Drawing.Color.White;
             this.lbl_name.Location = new System.Drawing.Point(206, 3);
             this.lbl_name.Name = "lbl_name";
             this.lbl_name.Size = new System.Drawing.Size(329, 24);
@@ -121,7 +121,7 @@
             this.lbl_price.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.lbl_price.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_price.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_price.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
+            this.lbl_price.ForeColor = System.Drawing.Color.White;
             this.lbl_price.Location = new System.Drawing.Point(643, 3);
             this.lbl_price.Name = "lbl_price";
             this.lbl_price.Size = new System.Drawing.Size(71, 35);
@@ -139,7 +139,7 @@
             this.lbl_releasedate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Transparent;
             this.lbl_releasedate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.lbl_releasedate.Font = new System.Drawing.Font("Pixelify Sans", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl_releasedate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(105)))), ((int)(((byte)(129)))), ((int)(((byte)(145)))));
+            this.lbl_releasedate.ForeColor = System.Drawing.Color.White;
             this.lbl_releasedate.Location = new System.Drawing.Point(554, 58);
             this.lbl_releasedate.Name = "lbl_releasedate";
             this.lbl_releasedate.Size = new System.Drawing.Size(160, 35);
