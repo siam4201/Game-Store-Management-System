@@ -11,11 +11,16 @@
 	Ban Char(1) default 'T'
 );
 
+INSERT INTO Users (UserName, Email, Password, Hint, ProfilePicturePath, userType)
+VALUES 
+('AliceUser', 'alice@example.com', 'pass1234', 'Pet name?', 'path/alice.jpg', 'User'),
+('BobUser', 'bob@example.com', 'bobpass12', 'Fav food?', 'path/bob.jpg', 'User');
 
-
-select * from users
-
-update Users set ProfilePicturePath = 'C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\Pancake.jpg' where Id = 2
+-- Insert 2 Devs
+INSERT INTO Users (UserName, Email, Password, Hint, ProfilePicturePath, userType)
+VALUES 
+('CharlieDev', 'charlie@example.com', 'charlie12', 'First school?', 'path/charlie.jpg', 'Dev'),
+('DianaDev', 'diana@example.com', 'diana123', 'Fav game?', 'path/diana.jpg', 'Dev');
 
 
 CREATE TABLE Games (
@@ -32,9 +37,12 @@ CREATE TABLE Games (
 	G_Flag Char(1) default 'T'
 );
 
-select * from games
+INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id, Description)
+VALUES 
+('Space War', 19.99, '2023-05-10', 2.5, 'img/spacewar.jpg', 3, 'A sci-fi shooter game.'),
+('Puzzle Quest', 9.99, '2022-11-15', 1.2, 'img/puzzlequest.jpg', 4, 'A challenging puzzle adventure.');
 
-update games set G_flag = 'T' where G_Id IN(1,2,5,7,11,15)
+--for the Image add something that exists in your device
 
 Create table G_Genre(
    G_Id INT,
@@ -45,10 +53,10 @@ Create table G_Genre(
 
 );
 
-insert into G_Genre(G_Id,Genre1) values(5,'Action');
-insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(2,'Action','Adventure','Sci-fi');
-insert into G_Genre(G_Id,Genre1,Genre2,Genre3) Values(7,'Action','Adventure','Sci-fi');
-
+INSERT INTO G_Genre (G_Id, Genre1, Genre2, Genre3)
+VALUES 
+(1, 'Sci-fi', 'FPS', NULL),
+(2, 'Puzzle', 'Adventure', 'Action');
 
 
 Create Table Games_Library(
@@ -59,10 +67,10 @@ Create Table Games_Library(
 
 );
 
-
-select * from Games_Library
-
-
+INSERT INTO Games_Library (Id, G_Id)
+VALUES 
+(1, 1),
+(2, 2);
 
 
 CREATE TABLE Friends(
@@ -74,36 +82,9 @@ CREATE TABLE Friends(
 	U_Last_Text varchar(MAX)
 );
 
-select * from users
-
-insert into Friends(F_ID,U_ID,M_Last_Text,U_Last_Text) values('4','3','Hello','Hello')
-insert into Friends(F_ID,U_ID,M_Last_Text,U_Last_Text) values('3','4','Hello','Hello')
-
-
-
-INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
-VALUES ('Mortal Kombat', 59.99, '2015-4-7', 25.5, 'Mortal_Kombat.png', 2);
-INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
-VALUES ('Titanfall', 49.99, '2016-4-7', 25.5, 'Titanfall2.jpg', 5);
-INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
-VALUES ('Injustice', 69.99, '2017-4-7', 50.5, 'Resources\Game_Images\Injustice.jpg', 5);
-INSERT INTO Games (G_Title, G_Price, G_ReleaseDate, G_Size, Image, Id)
-VALUES ('Sonic', 39.99, '2003-4-7', 10.5, 'Resources\Game_Images\Sonic.jpg', 2);
-
-
-select * from Games
-delete from games where G_Id = 6
-
-
-
---CREATE TABLE Dev_Users (
-   -- D_Id INT PRIMARY KEY,
-   -- FOREIGN KEY (D_Id) REFERENCES Users(Id)
---);
-
---CREATE TABLE Regular_Users (
- --   RE_Id INT PRIMARY KEY,
- --   FOREIGN KEY (RE_Id) REFERENCES Users(Id)
---);
+INSERT INTO Friends (F_ID, U_ID, M_Last_Text, U_Last_Text)
+VALUES 
+(1, 2, 'See you online!', 'Sure!'),
+(2, 3, 'New game?', 'Yeah, check it!');
 
 
