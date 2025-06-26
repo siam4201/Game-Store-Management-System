@@ -377,6 +377,7 @@
             this.Controls.Add(this.Label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Dev_Registration";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Dev_Registration";
             this.Load += new System.EventHandler(this.Dev_Registration_Load);
             this.panel1.ResumeLayout(false);

@@ -376,6 +376,7 @@
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "User_Library";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "User_Library";
             this.panel1.ResumeLayout(false);
             this.panel5.ResumeLayout(false);

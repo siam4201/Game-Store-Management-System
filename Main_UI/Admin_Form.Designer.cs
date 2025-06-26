@@ -143,6 +143,7 @@
             this.Controls.Add(this.Games);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Admin_Form";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Admin_Form";
             this.ResumeLayout(false);
             this.PerformLayout();

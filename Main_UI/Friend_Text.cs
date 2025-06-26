@@ -9,16 +9,31 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
+using System.Runtime.InteropServices;
 
 namespace Main_UI
 {
     public partial class Friend_Text : Form
     {
+
+        [DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+
+        public const int WM_NCLBUTTONDOWN = 0xA1;
+        public const int HTCAPTION = 0x2;
+
+
+
         int U_ID;
         int F_ID;
         SqlConnection Con;
         public Friend_Text(int U_ID, int F_ID)
         {
+            this.MouseDown += DragArea_MouseDown;
+
             InitializeComponent();
             this.U_ID = U_ID;
             this .F_ID = F_ID;
@@ -26,6 +41,15 @@ namespace Main_UI
             label3.Visible = false;
             pictureBox3.Visible = false;
             loadtexts();
+        }
+
+        private void DragArea_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+            }
         }
 
         public void loadtexts()

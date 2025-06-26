@@ -127,6 +127,7 @@
             this.Controls.Add(this.Games);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Dev_Form";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Dev_Form";
             this.Load += new System.EventHandler(this.Dev_Form_Load);
             this.ResumeLayout(false);

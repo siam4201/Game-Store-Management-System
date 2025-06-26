@@ -10,20 +10,50 @@ using System.Web.UI;
 using System.Windows.Forms;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
+using System.Runtime.InteropServices;
+using System.Web.Hosting;
+
+
+
+
+
+
 
 namespace Main_UI
 {
     
     public partial class User_Library : Form
     {
+
+
+        [DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
+
+        public const int WM_NCLBUTTONDOWN = 0xA1;
+        public const int HTCAPTION = 0x2;
+
+
         SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False");
         private int userid;
         public User_Library(int userid)
         {
+            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.userid = userid;
             LoadGames();
             loaduser();
+        }
+
+        private void DragArea_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ReleaseCapture();
+                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+            }
         }
 
         public void loaduser()
@@ -228,7 +258,7 @@ namespace Main_UI
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
     }
 }
