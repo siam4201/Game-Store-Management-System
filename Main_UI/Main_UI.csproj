@@ -64,12 +64,36 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Friends.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Friends.Designer.cs">
+      <DependentUpon>Friends.cs</DependentUpon>
+    </Compile>
     <Compile Include="Games_List.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Games_List.Designer.cs">
       <DependentUpon>Games_List.cs</DependentUpon>
     </Compile>
+<<<<<<< Updated upstream
+=======
+    <Compile Include="INFO_PAGE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="INFO_PAGE.Designer.cs">
+      <DependentUpon>INFO_PAGE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Library_List.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Library_List.Designer.cs">
+      <DependentUpon>Library_List.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Loading.cs">
+      <SubType>Form</SubType>
+    </Compile>
+>>>>>>> Stashed changes
     <Compile Include="LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -87,9 +111,24 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Friends.resx">
+      <DependentUpon>Friends.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Games_List.resx">
       <DependentUpon>Games_List.cs</DependentUpon>
     </EmbeddedResource>
+<<<<<<< Updated upstream
+=======
+    <EmbeddedResource Include="INFO_PAGE.resx">
+      <DependentUpon>INFO_PAGE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Library_List.resx">
+      <DependentUpon>Library_List.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Loading.resx">
+      <DependentUpon>Loading.cs</DependentUpon>
+    </EmbeddedResource>
+>>>>>>> Stashed changes
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>

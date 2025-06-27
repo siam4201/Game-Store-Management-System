@@ -16,7 +16,11 @@ namespace Main_UI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+<<<<<<< Updated upstream
             Application.Run(new LoginForm());
+=======
+            Application.Run(new Loading());
+>>>>>>> Stashed changes
         }
     }
 }
