@@ -13,6 +13,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using System.Runtime.InteropServices;
+using Microsoft.IdentityModel.Tokens;
 
 
 
@@ -22,16 +23,6 @@ namespace Main_UI
 {
     public partial class Add_Games : Form
     {
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
         private int dev_id;
         SqlConnection Con;
         int genre = 0;
@@ -39,7 +30,6 @@ namespace Main_UI
         private Dev_Game_List currentlySelectedControl = null;
         public Add_Games(int dev_id)
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.dev_id = dev_id;
             loadgames();
@@ -49,7 +39,6 @@ namespace Main_UI
 
         public Add_Games()
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             loadgames();
             register_btn.Enabled = false;
@@ -61,14 +50,6 @@ namespace Main_UI
         }
 
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
 
         public void loadgames()
         {
@@ -87,53 +68,61 @@ namespace Main_UI
 
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        Con.Open();
-                        cmd.Parameters.AddWithValue("@ID", dev_id);
-                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        try
                         {
-                            while (reader.Read())
+                            Con.Open();
+                            cmd.Parameters.AddWithValue("@ID", dev_id);
+                            using (SqlDataReader reader = cmd.ExecuteReader())
                             {
-                                string Name = reader["G_Title"].ToString();
-                                string price = reader["G_Price"].ToString();
-                                string image = reader["Image"].ToString();
-                                string Date = reader["G_ReleaseDate"].ToString();
-                                string Size = reader["G_Size"].ToString();
-                                string genre1 = reader["Genre1"].ToString();
-                                string genre2 = reader["Genre2"].ToString();
-                                string genre3 = reader["Genre3"].ToString();
-                                string G_Id = reader["G_Id"].ToString();
+                                while (reader.Read())
+                                {
+                                    string Name = reader["G_Title"].ToString();
+                                    string price = reader["G_Price"].ToString();
+                                    string image = reader["Image"].ToString();
+                                    string Date = reader["G_ReleaseDate"].ToString();
+                                    string Size = reader["G_Size"].ToString();
+                                    string genre1 = reader["Genre1"].ToString();
+                                    string genre2 = reader["Genre2"].ToString();
+                                    string genre3 = reader["Genre3"].ToString();
+                                    string G_Id = reader["G_Id"].ToString();
 
-                                Dev_Game_List dgl = new Dev_Game_List();
-                                dgl.GameName = Name;
-                                dgl.Price = "$" + price;
-                                dgl.Icon = Image.FromFile(image);
-                                dgl.ReleaseDate = Date;
-                                dgl.size = Size + "GB";
-                                dgl.Tag1 = genre1;
-                                dgl.Tag = G_Id;
+                                    Dev_Game_List dgl = new Dev_Game_List();
+                                    dgl.GameName = Name;
+                                    dgl.Price = "$" + price;
+                                    dgl.Icon = Image.FromFile(image);
+                                    dgl.ReleaseDate = Date;
+                                    dgl.size = Size + "GB";
+                                    dgl.Tag1 = genre1;
+                                    dgl.Tag = G_Id;
 
-                                if (!string.IsNullOrEmpty(genre2))
-                                {
-                                    dgl.Tag2 = genre2;
-                                }
-                                else
-                                {
-                                    dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
-                                    dgl.Tag2 = "\0";
-                                }
+                                    if (!string.IsNullOrEmpty(genre2))
+                                    {
+                                        dgl.Tag2 = genre2;
+                                    }
+                                    else
+                                    {
+                                        dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                        dgl.Tag2 = "\0";
+                                    }
 
-                                if (!string.IsNullOrEmpty(genre3))
-                                {
-                                    dgl.Tag3 = genre3;
+                                    if (!string.IsNullOrEmpty(genre3))
+                                    {
+                                        dgl.Tag3 = genre3;
+                                    }
+                                    else
+                                    {
+                                        dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                        dgl.Tag3 = "\0";
+                                    }
+                                    dgl.ControlClicked += DGL_ControlClicked;
+                                    flowLayoutPanel1.Controls.Add(dgl);
                                 }
-                                else
-                                {
-                                    dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
-                                    dgl.Tag3 = "\0";
-                                }
-                                dgl.ControlClicked += DGL_ControlClicked;
-                                flowLayoutPanel1.Controls.Add(dgl);
                             }
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
                         }
                     }
                 }
@@ -223,58 +212,65 @@ namespace Main_UI
 
                     using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                     {
-
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
+                        try
                         {
-                            Con.Open();
-                            cmd.Parameters.AddWithValue("@ID", dev_id);
-                            cmd.Parameters.AddWithValue("@Game_Name", "%" + Game_name + "%");
-                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
                             {
-                                while (reader.Read())
+                                Con.Open();
+                                cmd.Parameters.AddWithValue("@ID", dev_id);
+                                cmd.Parameters.AddWithValue("@Game_Name", "%" + Game_name + "%");
+                                using (SqlDataReader reader = cmd.ExecuteReader())
                                 {
-                                    string Name = reader["G_Title"].ToString();
-                                    string price = reader["G_Price"].ToString();
-                                    string image = reader["Image"].ToString();
-                                    string Date = reader["G_ReleaseDate"].ToString();
-                                    string Size = reader["G_Size"].ToString();
-                                    string genre1 = reader["Genre1"].ToString();
-                                    string genre2 = reader["Genre2"].ToString();
-                                    string genre3 = reader["Genre3"].ToString();
-                                    string G_Id = reader["G_Id"].ToString();
+                                    while (reader.Read())
+                                    {
+                                        string Name = reader["G_Title"].ToString();
+                                        string price = reader["G_Price"].ToString();
+                                        string image = reader["Image"].ToString();
+                                        string Date = reader["G_ReleaseDate"].ToString();
+                                        string Size = reader["G_Size"].ToString();
+                                        string genre1 = reader["Genre1"].ToString();
+                                        string genre2 = reader["Genre2"].ToString();
+                                        string genre3 = reader["Genre3"].ToString();
+                                        string G_Id = reader["G_Id"].ToString();
 
-                                    Dev_Game_List dgl = new Dev_Game_List();
-                                    dgl.GameName = Name;
-                                    dgl.Price = "$" + price;
-                                    dgl.Icon = Image.FromFile(image);
-                                    dgl.ReleaseDate = Date;
-                                    dgl.size = Size + "GB";
-                                    dgl.Tag1 = genre1;
-                                    dgl.Tag = G_Id;
+                                        Dev_Game_List dgl = new Dev_Game_List();
+                                        dgl.GameName = Name;
+                                        dgl.Price = "$" + price;
+                                        dgl.Icon = Image.FromFile(image);
+                                        dgl.ReleaseDate = Date;
+                                        dgl.size = Size + "GB";
+                                        dgl.Tag1 = genre1;
+                                        dgl.Tag = G_Id;
 
-                                    if (!string.IsNullOrEmpty(genre2))
-                                    {
-                                        dgl.Tag2 = genre2;
-                                    }
-                                    else
-                                    {
-                                        dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
-                                        dgl.Tag2 = "\0";
-                                    }
+                                        if (!string.IsNullOrEmpty(genre2))
+                                        {
+                                            dgl.Tag2 = genre2;
+                                        }
+                                        else
+                                        {
+                                            dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tag2 = "\0";
+                                        }
 
-                                    if (!string.IsNullOrEmpty(genre3))
-                                    {
-                                        dgl.Tag3 = genre3;
+                                        if (!string.IsNullOrEmpty(genre3))
+                                        {
+                                            dgl.Tag3 = genre3;
+                                        }
+                                        else
+                                        {
+                                            dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tag3 = "\0";
+                                        }
+                                        dgl.ControlClicked += DGL_ControlClicked;
+                                        flowLayoutPanel1.Controls.Add(dgl);
                                     }
-                                    else
-                                    {
-                                        dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
-                                        dgl.Tag3 = "\0";
-                                    }
-                                    dgl.ControlClicked += DGL_ControlClicked;
-                                    flowLayoutPanel1.Controls.Add(dgl);
                                 }
                             }
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
                         }
                     }
                 }
@@ -292,59 +288,66 @@ namespace Main_UI
 
                     using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                     {
-
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
+                        try
                         {
-
-                            Con.Open();
-                            cmd.Parameters.AddWithValue("@Game_Name", "%" + Game_name + "%");
-                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
                             {
 
-                                while (reader.Read())
+                                Con.Open();
+                                cmd.Parameters.AddWithValue("@Game_Name", "%" + Game_name + "%");
+                                using (SqlDataReader reader = cmd.ExecuteReader())
                                 {
-                                    string Name = reader["G_Title"].ToString();
-                                    string price = reader["G_Price"].ToString();
-                                    string image = reader["Image"].ToString();
-                                    string Date = reader["G_ReleaseDate"].ToString();
-                                    string Size = reader["G_Size"].ToString();
-                                    string genre1 = reader["Genre1"].ToString();
-                                    string genre2 = reader["Genre2"].ToString();
-                                    string genre3 = reader["Genre3"].ToString();
-                                    string G_Id = reader["G_Id"].ToString();
 
-                                    Dev_Game_List dgl = new Dev_Game_List();
-                                    dgl.GameName = Name;
-                                    dgl.Price = "$" + price;
-                                    dgl.Icon = Image.FromFile(image);
-                                    dgl.ReleaseDate = Date;
-                                    dgl.size = Size + "GB";
-                                    dgl.Tag1 = genre1;
-                                    dgl.Tag = G_Id;
+                                    while (reader.Read())
+                                    {
+                                        string Name = reader["G_Title"].ToString();
+                                        string price = reader["G_Price"].ToString();
+                                        string image = reader["Image"].ToString();
+                                        string Date = reader["G_ReleaseDate"].ToString();
+                                        string Size = reader["G_Size"].ToString();
+                                        string genre1 = reader["Genre1"].ToString();
+                                        string genre2 = reader["Genre2"].ToString();
+                                        string genre3 = reader["Genre3"].ToString();
+                                        string G_Id = reader["G_Id"].ToString();
 
-                                    if (!string.IsNullOrEmpty(genre2))
-                                    {
-                                        dgl.Tag2 = genre2;
-                                    }
-                                    else
-                                    {
-                                        dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
-                                        dgl.Tag2 = "\0";
-                                    }
+                                        Dev_Game_List dgl = new Dev_Game_List();
+                                        dgl.GameName = Name;
+                                        dgl.Price = "$" + price;
+                                        dgl.Icon = Image.FromFile(image);
+                                        dgl.ReleaseDate = Date;
+                                        dgl.size = Size + "GB";
+                                        dgl.Tag1 = genre1;
+                                        dgl.Tag = G_Id;
 
-                                    if (!string.IsNullOrEmpty(genre3))
-                                    {
-                                        dgl.Tag3 = genre3;
+                                        if (!string.IsNullOrEmpty(genre2))
+                                        {
+                                            dgl.Tag2 = genre2;
+                                        }
+                                        else
+                                        {
+                                            dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tag2 = "\0";
+                                        }
+
+                                        if (!string.IsNullOrEmpty(genre3))
+                                        {
+                                            dgl.Tag3 = genre3;
+                                        }
+                                        else
+                                        {
+                                            dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tag3 = "\0";
+                                        }
+                                        dgl.ControlClicked += DGL_ControlClicked;
+                                        flowLayoutPanel1.Controls.Add(dgl);
                                     }
-                                    else
-                                    {
-                                        dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
-                                        dgl.Tag3 = "\0";
-                                    }
-                                    dgl.ControlClicked += DGL_ControlClicked;
-                                    flowLayoutPanel1.Controls.Add(dgl);
                                 }
                             }
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
                         }
                     }
                 }
@@ -368,10 +371,13 @@ namespace Main_UI
             Game_Id = clickedControl.Tag?.ToString();
             Console.WriteLine("Selected Game ID: " + Game_Id);
 
+
             if (currentlySelectedControl != null)
             {
                 currentlySelectedControl.BorderStyle = BorderStyle.None;
             }
+
+
 
             clickedControl.BorderStyle = BorderStyle.FixedSingle;
             currentlySelectedControl = clickedControl;
@@ -383,22 +389,34 @@ namespace Main_UI
             string query = "SELECT COUNT(*) FROM Games WHERE G_Title = @gamename";
 
             using (SqlConnection conn = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                cmd.Parameters.AddWithValue("@gamename", gamename);
-
                 try
                 {
-                    conn.Open();
-                    int count = (int)cmd.ExecuteScalar();
-                    return count > 0;
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@gamename", gamename);
+
+                        try
+                        {
+                            conn.Open();
+                            int count = (int)cmd.ExecuteScalar();
+                            return count > 0;
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Error checking username: " + ex.Message);
+                            return true;
+                        }
+                    }
                 }
-                catch (Exception ex)
+                catch (Exception E)
                 {
-                    MessageBox.Show("Error checking username: " + ex.Message);
-                    return true; 
+                    MessageBox.Show(E.Message);
                 }
             }
+
+            return false;
+        
         }
 
         private void register_btn_Click(object sender, EventArgs e)
@@ -478,20 +496,27 @@ namespace Main_UI
                                 OUTPUT INSERTED.G_Id
                                 VALUES (@Title, @Price, @ReleaseDate, @Size, @Image, @UserId, @Description)";
 
-               
-                using (SqlCommand cmd = new SqlCommand(query, Con))
+                try
                 {
-                    cmd.Parameters.AddWithValue("@Title", G_Name);
-                    cmd.Parameters.AddWithValue("@Price", G_Price);
-                    cmd.Parameters.AddWithValue("@ReleaseDate", G_Date);
-                    cmd.Parameters.AddWithValue("@Size", G_Size);
-                    cmd.Parameters.AddWithValue("@Image", textBox3.Tag);
-                    cmd.Parameters.AddWithValue("@UserId", dev_id);
-                    cmd.Parameters.AddWithValue("@Description", G_Description);
-                    
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    {
+                        cmd.Parameters.AddWithValue("@Title", G_Name);
+                        cmd.Parameters.AddWithValue("@Price", G_Price);
+                        cmd.Parameters.AddWithValue("@ReleaseDate", G_Date);
+                        cmd.Parameters.AddWithValue("@Size", G_Size);
+                        cmd.Parameters.AddWithValue("@Image", textBox3.Tag);
+                        cmd.Parameters.AddWithValue("@UserId", dev_id);
+                        cmd.Parameters.AddWithValue("@Description", G_Description);
 
-                    Con.Open();
-                    newGameId = (int)cmd.ExecuteScalar();
+
+                        Con.Open();
+                        newGameId = (int)cmd.ExecuteScalar();
+                    }
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
             }
 
@@ -503,28 +528,36 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@G_Id", newGameId);
-                    cmd.Parameters.AddWithValue("@Genre1", genres[0]);
-                    if (genres.Length > 1 && !string.IsNullOrEmpty(genres[1]))
+                    try
                     {
-                        cmd.Parameters.AddWithValue("@Genre2", genres[1]);
-                    }
-                    else
-                    {
-                        cmd.Parameters.AddWithValue("@Genre2", DBNull.Value);
-                    }
+                        cmd.Parameters.AddWithValue("@G_Id", newGameId);
+                        cmd.Parameters.AddWithValue("@Genre1", genres[0]);
+                        if (genres.Length > 1 && !string.IsNullOrEmpty(genres[1]))
+                        {
+                            cmd.Parameters.AddWithValue("@Genre2", genres[1]);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@Genre2", DBNull.Value);
+                        }
 
-                    // Genre3 (safe access)
-                    if (genres.Length > 2 && !string.IsNullOrEmpty(genres[2]))
-                    {
-                        cmd.Parameters.AddWithValue("@Genre3", genres[2]);
-                    }
-                    else
-                    {
-                        cmd.Parameters.AddWithValue("@Genre3", DBNull.Value);
-                    }
+                        // Genre3 (safe access)
+                        if (genres.Length > 2 && !string.IsNullOrEmpty(genres[2]))
+                        {
+                            cmd.Parameters.AddWithValue("@Genre3", genres[2]);
+                        }
+                        else
+                        {
+                            cmd.Parameters.AddWithValue("@Genre3", DBNull.Value);
+                        }
 
-                    cmd.ExecuteNonQuery();
+                        cmd.ExecuteNonQuery();
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
+                    }
                 }
             }
             Game_Name.Text = "\0";
@@ -615,21 +648,28 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    
-                    if (!int.TryParse(Game_Id, out int gameIdInt))
+                    try
                     {
-                        Console.WriteLine("Invalid Game_Id format.");
-                        return flag;
+
+                        if (!int.TryParse(Game_Id, out int gameIdInt))
+                        {
+                            Console.WriteLine("Invalid Game_Id format.");
+                            return flag;
+                        }
+
+                        cmd.Parameters.AddWithValue("@GameId", gameIdInt);
+
+                        Con.Open();
+                        object result = cmd.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            flag = Convert.ToChar(result);
+                        }
                     }
-
-                    cmd.Parameters.AddWithValue("@GameId", gameIdInt);
-
-                    Con.Open();
-                    object result = cmd.ExecuteScalar();
-
-                    if (result != null && result != DBNull.Value)
+                    catch (Exception E)
                     {
-                        flag = Convert.ToChar(result);
+                        MessageBox.Show(E.Message);
                     }
                 }
             }
@@ -879,9 +919,17 @@ namespace Main_UI
                     Con.Open();
                     using(SqlCommand cmd = new SqlCommand(query,Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@Title", G_Name);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@Title", G_Name);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -906,9 +954,17 @@ namespace Main_UI
                     Con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@G_ReleaseDate", G_Date);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@G_ReleaseDate", G_Date);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -928,9 +984,17 @@ namespace Main_UI
                     Con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@G_Size", G_Size);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@G_Size", G_Size);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -951,9 +1015,17 @@ namespace Main_UI
                     Con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@G_Price", G_Price);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@G_Price", G_Price);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -979,9 +1051,17 @@ namespace Main_UI
                     Con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@Description", G_Description);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@Description", G_Description);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -990,15 +1070,13 @@ namespace Main_UI
             {
                 string _genre = Game_Genre.Text.TrimEnd(',');
 
-                string[] genres = _genre.Split(',');
+                string[] split = _genre.Split(',');
 
+                string[] genres = new string[3];
 
-                for (int i = 0; i < genres.Length; i++)
+                for (int i = 0; i < split.Length && i < 3; i++)
                 {
-                    if (string.IsNullOrWhiteSpace(genres[i]))
-                    {
-                        genres[i] = null;
-                    }
+                    genres[i] = string.IsNullOrWhiteSpace(split[i]) ? null : split[i];
                 }
 
                 string query = @"Update G_Genre Set Genre1 = @Genre1, Genre2 = @Genre2, Genre3 = @Genre3 where G_Id = @ID";
@@ -1007,11 +1085,43 @@ namespace Main_UI
                     Con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        cmd.Parameters.AddWithValue("@ID", Game_Id);
-                        cmd.Parameters.AddWithValue("@Genre1", genres[0]);
-                        cmd.Parameters.AddWithValue("@Genre2", genres[1]);
-                        cmd.Parameters.AddWithValue("@Genre3", genres[3]);
-                        cmd.ExecuteNonQuery();
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@Genre1", genres[0]);
+                            cmd.Parameters.AddWithValue("@Genre2", string.IsNullOrWhiteSpace(genres[1]) ? DBNull.Value : (object)genres[1]);
+                            cmd.Parameters.AddWithValue("@Genre3", string.IsNullOrWhiteSpace(genres[2]) ? DBNull.Value : (object)genres[2]);
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        catch (Exception E)
+                        {
+                            MessageBox.Show(E.Message);
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if(!string.IsNullOrEmpty(textBox3.Tag.ToString()))
+            {
+                string query = @"Update Games Set Image = @Image where G_Id = @ID";
+                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                {
+                    Con.Open();
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    {
+                        try
+                        {
+                            cmd.Parameters.AddWithValue("@ID", Game_Id);
+                            cmd.Parameters.AddWithValue("@Image", textBox3.Tag);
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        catch(Exception E)
+                        { MessageBox.Show(E.Message);
+                            return;
+                        }
                     }
                 }
             }
@@ -1073,7 +1183,7 @@ namespace Main_UI
 
         private void pictureBox2_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void button4_Click(object sender, EventArgs e)

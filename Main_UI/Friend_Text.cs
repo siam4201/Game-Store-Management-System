@@ -9,48 +9,25 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
-using System.Runtime.InteropServices;
 
 namespace Main_UI
 {
     public partial class Friend_Text : Form
     {
 
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
-
         int U_ID;
         int F_ID;
         SqlConnection Con;
         public Friend_Text(int U_ID, int F_ID)
         {
-            this.MouseDown += DragArea_MouseDown;
 
             InitializeComponent();
             this.U_ID = U_ID;
             this .F_ID = F_ID;
-            textBox3.Visible = false;
-            label3.Visible = false;
-            pictureBox3.Visible = false;
             loadtexts();
         }
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         public void loadtexts()
         {
@@ -64,33 +41,39 @@ namespace Main_UI
             {
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@F_ID", F_ID);
-                    cmd.Parameters.AddWithValue("@U_ID", U_ID);
-
-                    Con.Open();
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.Read())
+                        cmd.Parameters.AddWithValue("@F_ID", F_ID);
+                        cmd.Parameters.AddWithValue("@U_ID", U_ID);
+
+                        Con.Open();
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            string friendlastMessage = reader["M_Last_Text"].ToString();
-                            string userlastMessage = reader["U_Last_Text"].ToString();
-                            string friendUserName = reader["FriendUserName"].ToString();
-                            string friendUserProfile = reader["FriendProfilePicture"].ToString();
-                            string UserName = reader["MainUserName"].ToString();
-                            string UserProfile = reader["MainUserProfile"].ToString();
+                            if (reader.Read())
+                            {
+                                string friendlastMessage = reader["M_Last_Text"].ToString();
+                                string userlastMessage = reader["U_Last_Text"].ToString();
+                                string friendUserName = reader["FriendUserName"].ToString();
+                                string friendUserProfile = reader["FriendProfilePicture"].ToString();
+                                string UserName = reader["MainUserName"].ToString();
+                                string UserProfile = reader["MainUserProfile"].ToString();
 
-                            textBox1.Text = userlastMessage;
-                            textBox2.Text = friendlastMessage;
-                            label1.Text = UserName;
-                            label3.Text = UserName;
-                            label2.Text = friendUserName;
-                            pictureBox1.Image = Image.FromFile(UserProfile);
-                            pictureBox3.Image = Image.FromFile(UserProfile);
-                            pictureBox2.Image = Image.FromFile(friendUserProfile);
+                                textBox2.Text = friendlastMessage;
+                                textBox3.Text = userlastMessage;
+                                label3.Text = UserName;
+                                label2.Text = friendUserName;
+                                pictureBox3.Image = Image.FromFile(UserProfile);
+                                pictureBox2.Image = Image.FromFile(friendUserProfile);
 
-                           
+
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
             }
@@ -109,20 +92,24 @@ namespace Main_UI
             {
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@text", textBox4.Text);
-                    cmd.Parameters.AddWithValue("@F_ID", F_ID);
-                    cmd.Parameters.AddWithValue("@U_ID", U_ID);
+                    try
+                    {
+                        cmd.Parameters.AddWithValue("@text", textBox4.Text);
+                        cmd.Parameters.AddWithValue("@F_ID", F_ID);
+                        cmd.Parameters.AddWithValue("@U_ID", U_ID);
 
-                    Con.Open();
-                    cmd.ExecuteNonQuery();
+                        Con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
+                    }
                 }
             }
 
             
-            textBox3.Visible = true;
-            textBox3.Text = textBox4.Text;
-            label3.Visible = true;
-            pictureBox3.Visible = true;
         }
 
         private void pictureBox4_Click(object sender, EventArgs e)

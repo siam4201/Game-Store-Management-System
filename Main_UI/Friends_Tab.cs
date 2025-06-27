@@ -14,35 +14,16 @@ namespace Main_UI
 {
     public partial class Friends_Tab : Form
     {
-
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
         SqlConnection Con;
         int user_ID;
         public Friends_Tab(int user_ID)
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.user_ID = user_ID;
             loadfriends();
         }
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         public void loadfriends()
         {
@@ -51,24 +32,32 @@ namespace Main_UI
             {
                 string query = @"SELECT U.UserName, U.ProfilePicturePath FROM Friends F JOIN Users U ON F.F_ID = U.Id WHERE F.U_ID = @U_ID";
 
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
+                try
                 {
-                    cmd.Parameters.AddWithValue("@U_ID", user_ID);
+                    Con.Open();
 
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@U_ID", user_ID);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            Friends_List fl = new Friends_List();
-                            fl.Game_Name = reader["UserName"].ToString();
-                            fl.image = Image.FromFile(reader["ProfilePicturePath"].ToString());
-                            fl.Tag = reader["UserName"].ToString();
-                            fl.ControlClicked += fl_ControlClicked;
-                            flowLayoutPanel1.Controls.Add(fl);
+                            while (reader.Read())
+                            {
+                                Friends_List fl = new Friends_List();
+                                fl.Game_Name = reader["UserName"].ToString();
+                                fl.image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                                fl.Tag = reader["UserName"].ToString();
+                                fl.ControlClicked += fl_ControlClicked;
+                                flowLayoutPanel1.Controls.Add(fl);
+                            }
                         }
                     }
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
             }
 
@@ -85,14 +74,21 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@username", unsername); // assume userName is defined
-
-                    con.Open();
-                    object result = cmd.ExecuteScalar();
-
-                    if (result != null && result != DBNull.Value)
+                    try
                     {
-                        userId = result.ToString();
+                        cmd.Parameters.AddWithValue("@username", unsername); // assume userName is defined
+
+                        con.Open();
+                        object result = cmd.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                        {
+                            userId = result.ToString();
+                        }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
                     }
                 }
             }

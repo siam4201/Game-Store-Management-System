@@ -8,7 +8,7 @@
 	ProfilePicturePath VARCHAR(255),
 	userType Varchar(20),
 	Wallet Float default 0,
-	Ban Char(1) default 'T'
+	Ban Char(1) default 'F'
 );
 
 

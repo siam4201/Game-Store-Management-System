@@ -11,39 +11,22 @@ using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using System.Runtime.InteropServices;
+using Guna.UI2.AnimatorNS;
 
 
 namespace Main_UI
 {
     public partial class LoginForm : Form
     {
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
-
+   
 
         SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False");
         public LoginForm()
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
         }
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         private void textBox2_TextChanged(object sender, EventArgs e)
         {
@@ -112,25 +95,36 @@ namespace Main_UI
             string query = "SELECT COUNT(*) FROM Users WHERE Username = @Username AND Password = @Password";
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-            using (SqlCommand cmd = new SqlCommand(query, Con))
             {
-                cmd.Parameters.AddWithValue("@Username", username);
-                cmd.Parameters.AddWithValue("@Password", password);
-
                 try
                 {
-                    Con.Open();
-                    int count = (int)cmd.ExecuteScalar();
-                    return count == 1;
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    {
+                        cmd.Parameters.AddWithValue("@Username", username);
+                        cmd.Parameters.AddWithValue("@Password", password);
+
+                        try
+                        {
+                            Con.Open();
+                            int count = (int)cmd.ExecuteScalar();
+                            return count == 1;
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Login error: " + ex.Message);
+                            return false;
+                        }
+
+
+
+                    }
                 }
-                catch (Exception ex)
+                catch (Exception E)
                 {
-                    MessageBox.Show("Login error: " + ex.Message);
-                    return false;
+                    MessageBox.Show(E.Message);
                 }
-
-
             }
+            return false;
         }
 
 
@@ -140,22 +134,29 @@ namespace Main_UI
             string Id = "0";
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open();
-                using (SqlCommand cmd = new SqlCommand(query, Con))
+                try
                 {
-                    cmd.Parameters.AddWithValue("@Username", username);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    Con.Open();
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@Username", username);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
+                            while (reader.Read())
+                            {
 
-                            Id = reader["Id"].ToString();
+                                Id = reader["Id"].ToString();
 
 
+                            }
                         }
+
+
                     }
-
-
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
                 }
             }
 
@@ -173,19 +174,26 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@UserName", username);
-
-                    con.Open();
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.Read())
-                        {
-                            if (reader["Flag"] != DBNull.Value)
-                                flag = Convert.ToChar(reader["Flag"]);
+                        cmd.Parameters.AddWithValue("@UserName", username);
 
-                            if (reader["Ban"] != DBNull.Value)
-                                ban = Convert.ToChar(reader["Ban"]);
+                        con.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                if (reader["Flag"] != DBNull.Value)
+                                    flag = Convert.ToChar(reader["Flag"]);
+
+                                if (reader["Ban"] != DBNull.Value)
+                                    ban = Convert.ToChar(reader["Ban"]);
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
                     }
                 }
             }
@@ -205,6 +213,40 @@ namespace Main_UI
 
         }
 
+        public string checkusertype(string username)
+        {
+            string userype = "User";
+
+            using (SqlConnection con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+            {
+                string query = "SELECT userType FROM Users WHERE UserName = @UserName";
+
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    try
+                    {
+                        cmd.Parameters.AddWithValue("@UserName", username);
+
+                        con.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+
+                                userype = reader["userType"].ToString();
+
+                            }
+                        }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                    }
+                }
+            }
+
+            return userype;
+        }
         private void login_btn_Click(object sender, EventArgs e)
         {
             string username = login_username.Text.Trim();
@@ -231,16 +273,27 @@ namespace Main_UI
                     MessageBox.Show("Please enter both username and password.");
                     return;
                 }
+
                 if (ValidateLogin(username, password))
                 {
-                    if (!checkBox1.Checked)
+                    if (!checkBox1.Checked && checkusertype(username) == "User")
                     {
                         User_Library UL = new User_Library(findid(username));
                         UL.Show();
                         this.Hide();
                     }
 
-                    else 
+                    else if(!checkBox1.Checked && checkusertype(username) == "Dev")
+                    {
+                        MessageBox.Show("Cannot login to dev account as user.");
+                    }
+
+                    else if (checkBox1.Checked && checkusertype(username) == "User")
+                    {
+                        MessageBox.Show("Cannot login to user account as dev.");
+                    }
+
+                    else if (checkBox1.Checked && checkusertype(username) == "Dev")
                     {
                         Dev_Form DF = new Dev_Form(findid(username));
                         DF.Show();

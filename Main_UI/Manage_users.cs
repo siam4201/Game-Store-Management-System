@@ -15,36 +15,21 @@ namespace Main_UI
 {
     public partial class Manage_Users : Form
     {
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
+       
 
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
+        private Users_List currentlySelectedControl = null;
 
 
         SqlConnection Con;
         string username;
         public Manage_Users()
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             loadusers();
         }
 
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         public void loadusers()
         {
@@ -56,57 +41,8 @@ namespace Main_UI
                 Con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        while (reader.Read())
-                        {
-                            string name = reader["UserName"].ToString();
-                            string Flag = reader["Flag"].ToString();
-                            string Ban = reader["Ban"].ToString();
-                            string image = reader["ProfilePicturePath"].ToString();
-
-                            Users_List ul = new Users_List();
-                            ul.Tag = name;
-                            ul.getname = name;
-                            ul.Icon = Image.FromFile(image);
-                            if (Ban == "T")
-                            {
-                                ul.get_ban_state = "Banned";
-                            }
-                            else
-                            {
-                                ul.get_ban_state = "UnBanned";
-                            }
-
-                            if (Flag == "F")
-                            {
-                                ul.get_del_state  = "Deleted";
-                            }
-                            else
-                            {
-                                ul.get_del_state  = "Not Deleted";
-                            }
-                            ul.ControlClicked += ul_ControlClicked;
-                            flowLayoutPanel1.Controls.Add(ul);
-                        }
-                    }
-                }
-            }
-        }
-
-        public void search(string username)
-        {
-            if (!string.IsNullOrEmpty(username))
-            {
-                flowLayoutPanel1.Controls.Clear();
-                string query = @"Select UserName, Flag, Ban,ProfilePicturePath from Users where UserName LIKE @UserName";
-
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
-                    {
-                        cmd.Parameters.AddWithValue("@UserName", username);
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
                             while (reader.Read())
@@ -142,6 +78,71 @@ namespace Main_UI
                             }
                         }
                     }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
+                    }
+                }
+            }
+        }
+
+        public void search(string username)
+        {
+            if (!string.IsNullOrEmpty(username))
+            {
+                flowLayoutPanel1.Controls.Clear();
+                string query = @"Select UserName, Flag, Ban,ProfilePicturePath from Users where UserName LIKE @UserName";
+
+                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                {
+                    try
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
+                        {
+                            cmd.Parameters.AddWithValue("@UserName", username);
+                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            {
+                                while (reader.Read())
+                                {
+                                    string name = reader["UserName"].ToString();
+                                    string Flag = reader["Flag"].ToString();
+                                    string Ban = reader["Ban"].ToString();
+                                    string image = reader["ProfilePicturePath"].ToString();
+
+                                    Users_List ul = new Users_List();
+                                    ul.Tag = name;
+                                    ul.getname = name;
+                                    ul.Icon = Image.FromFile(image);
+                                    if (Ban == "T")
+                                    {
+                                        ul.get_ban_state = "Banned";
+                                    }
+                                    else
+                                    {
+                                        ul.get_ban_state = "UnBanned";
+                                    }
+
+                                    if (Flag == "F")
+                                    {
+                                        ul.get_del_state = "Deleted";
+                                    }
+                                    else
+                                    {
+                                        ul.get_del_state = "Not Deleted";
+                                    }
+                                    ul.ControlClicked += ul_ControlClicked;
+                                    flowLayoutPanel1.Controls.Add(ul);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
+                    }
                 }
                 textBox1.Text = "\0";
             }
@@ -157,6 +158,17 @@ namespace Main_UI
             username = clickedControl?.Tag?.ToString();
             Console.WriteLine(username);
 
+
+            if (currentlySelectedControl != null)
+            {
+                currentlySelectedControl.BorderStyle = BorderStyle.None;
+            }
+
+
+
+            clickedControl.BorderStyle = BorderStyle.FixedSingle;
+            currentlySelectedControl = clickedControl;
+
         }
 
         public string checkBan(string username)
@@ -170,20 +182,26 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    
-                    cmd.Parameters.AddWithValue("@UserName", username);
-                    con.Open();
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.Read())
-                        {
-                            if (reader["Flag"] != DBNull.Value)
-                                flag = Convert.ToChar(reader["Flag"]);
+                        cmd.Parameters.AddWithValue("@UserName", username);
+                        con.Open();
 
-                            if (reader["Ban"] != DBNull.Value)
-                                ban = Convert.ToChar(reader["Ban"]);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                if (reader["Flag"] != DBNull.Value)
+                                    flag = Convert.ToChar(reader["Flag"]);
+
+                                if (reader["Ban"] != DBNull.Value)
+                                    ban = Convert.ToChar(reader["Ban"]);
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
                     }
                 }
             }
@@ -210,19 +228,26 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@UserName", username);
-
-                    con.Open();
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        if (reader.Read())
-                        {
-                            if (reader["Flag"] != DBNull.Value)
-                                flag = Convert.ToChar(reader["Flag"]);
+                        cmd.Parameters.AddWithValue("@UserName", username);
 
-                            if (reader["Ban"] != DBNull.Value)
-                                ban = Convert.ToChar(reader["Ban"]);
+                        con.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                if (reader["Flag"] != DBNull.Value)
+                                    flag = Convert.ToChar(reader["Flag"]);
+
+                                if (reader["Ban"] != DBNull.Value)
+                                    ban = Convert.ToChar(reader["Ban"]);
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
                     }
                 }
             }
@@ -248,25 +273,33 @@ namespace Main_UI
                 string check = checkBan(username);
                 using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                 {
-                    Con.Open();
-                    if (check == "Banned")
+                    try
                     {
-                        string query = @"update users set ban = 'F' where Username = @Username";
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
+                        Con.Open();
+                        if (check == "Banned")
                         {
-                            cmd.Parameters.AddWithValue("@Username", username);
-                            cmd.ExecuteNonQuery();
+                            string query = @"update users set ban = 'F' where Username = @Username";
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
+                            {
+                                cmd.Parameters.AddWithValue("@Username", username);
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+
+                        else
+                        {
+                            string query = @"update users set ban = 'T' where Username = @Username";
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
+                            {
+                                cmd.Parameters.AddWithValue("@Username", username);
+                                cmd.ExecuteNonQuery();
+                            }
                         }
                     }
-
-                    else
+                    catch (Exception E)
                     {
-                        string query = @"update users set ban = 'T' where Username = @Username";
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
-                        {
-                            cmd.Parameters.AddWithValue("@Username", username);
-                            cmd.ExecuteNonQuery();
-                        }
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
                 loadusers();
@@ -288,25 +321,33 @@ namespace Main_UI
                 string check = checkflag(username);
                 using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                 {
-                    Con.Open();
-                    if (check == "Deleted")
+                    try
                     {
-                        string query = @"update users set flag = 'T' where Username = @Username";
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
+                        Con.Open();
+                        if (check == "Deleted")
                         {
-                            cmd.Parameters.AddWithValue("@Username", username);
-                            cmd.ExecuteNonQuery();
+                            string query = @"update users set flag = 'T' where Username = @Username";
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
+                            {
+                                cmd.Parameters.AddWithValue("@Username", username);
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+
+                        else
+                        {
+                            string query = @"update users set flag = 'F' where Username = @Username";
+                            using (SqlCommand cmd = new SqlCommand(query, Con))
+                            {
+                                cmd.Parameters.AddWithValue("@Username", username);
+                                cmd.ExecuteNonQuery();
+                            }
                         }
                     }
-
-                    else
+                    catch (Exception E)
                     {
-                        string query = @"update users set flag = 'F' where Username = @Username";
-                        using (SqlCommand cmd = new SqlCommand(query, Con))
-                        {
-                            cmd.Parameters.AddWithValue("@Username", username);
-                            cmd.ExecuteNonQuery();
-                        }
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
                 loadusers();

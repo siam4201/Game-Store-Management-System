@@ -18,18 +18,7 @@ using static TheArtOfDevHtmlRenderer.Adapters.RGraphicsPath;
 namespace Main_UI
 {
     public partial class Form1 : Form
-    {
-
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
+    { 
         private int userID;
 
         public int _userID
@@ -42,7 +31,6 @@ namespace Main_UI
         public Form1(int userID)
         {
             
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.userID = userID;
             loaduser();
@@ -54,33 +42,34 @@ namespace Main_UI
 
         }
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         public void loaduser()
         {
             string query = @"SELECT Wallet, ProfilePicturePath FROM Users WHERE Id = @Id";
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open();
-                using (SqlCommand cmd = new SqlCommand(query, Con))
+                try
                 {
-                    cmd.Parameters.AddWithValue("@Id", userID);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    Con.Open();
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@Id", userID);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            label8.Text ="$" + reader["Wallet"].ToString();
+                            while (reader.Read())
+                            {
+                                label8.Text = "$" + reader["Wallet"].ToString();
 
-                            pictureBox3.Image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                                pictureBox3.Image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                            }
                         }
                     }
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
 
             }
@@ -182,22 +171,30 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@loadgenre", loadgenre);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@loadgenre", loadgenre);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            games.Add((
-                                Convert.ToInt32(reader["G_Id"]),
-                                reader["G_Title"].ToString(),
-                                reader["G_Price"].ToString(),
-                                reader["Image"].ToString(),
-                                reader["G_ReleaseDate"].ToString(),
-                                reader["Genre1"].ToString(),
-                                reader["Genre2"].ToString(),
-                                reader["Genre3"].ToString()
-                            ));
+                            while (reader.Read())
+                            {
+                                games.Add((
+                                    Convert.ToInt32(reader["G_Id"]),
+                                    reader["G_Title"].ToString(),
+                                    reader["G_Price"].ToString(),
+                                    reader["Image"].ToString(),
+                                    reader["G_ReleaseDate"].ToString(),
+                                    reader["Genre1"].ToString(),
+                                    reader["Genre2"].ToString(),
+                                    reader["Genre3"].ToString()
+                                ));
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
 
@@ -272,22 +269,30 @@ namespace Main_UI
 
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@price", price);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@price", price);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            games.Add((
-                                Convert.ToInt32(reader["G_Id"]),
-                                reader["G_Title"].ToString(),
-                                reader["G_Price"].ToString(),
-                                reader["Image"].ToString(),
-                                reader["G_ReleaseDate"].ToString(),
-                                reader["Genre1"].ToString(),
-                                reader["Genre2"].ToString(),
-                                reader["Genre3"].ToString()
-                            ));
+                            while (reader.Read())
+                            {
+                                games.Add((
+                                    Convert.ToInt32(reader["G_Id"]),
+                                    reader["G_Title"].ToString(),
+                                    reader["G_Price"].ToString(),
+                                    reader["Image"].ToString(),
+                                    reader["G_ReleaseDate"].ToString(),
+                                    reader["Genre1"].ToString(),
+                                    reader["Genre2"].ToString(),
+                                    reader["Genre3"].ToString()
+                                ));
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
 
@@ -356,54 +361,62 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open();
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                try
                 {
-                    while (reader.Read())
+                    Con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-
-
-                        label3.Text = reader["G_Title"].ToString();
-                           
-                           pictureBox1.Image = Image.FromFile(reader["Image"].ToString());
-                        Console.WriteLine("Genre1: " + reader["Genre1"]);
-                        Console.WriteLine("Genre2: " + reader["Genre2"]);
-                        Console.WriteLine("Genre3: " + reader["Genre3"]);
-
-
-                        if (!string.IsNullOrEmpty(reader["Genre1"].ToString()))
+                        while (reader.Read())
                         {
-                            label4.Text = reader["Genre1"].ToString();
-                        }
 
-                        if (!string.IsNullOrWhiteSpace(reader["Genre2"].ToString()))
-                        {
-                            label5.Text = reader["Genre2"].ToString();
-                        }
-                        else 
-                        {
-                            label5.Text = "\0";
-                            label5.BackColor = Color.FromArgb(70, 73, 76);
-                            label5.ForeColor = Color.FromArgb(70, 73, 76);
-                        }
-                        if (!string.IsNullOrWhiteSpace(reader["Genre3"].ToString()))
-                        {
-                            label6.Text = reader["Genre3"].ToString();
-                        }
-                        else 
-                        {
-                            label6.Text = "\0";
-                            label6.BackColor = Color.FromArgb(70, 73, 76);
-                            label6.ForeColor = Color.FromArgb(70, 73, 76);
-                        }
 
-                        
-                            
+                            label3.Text = reader["G_Title"].ToString();
+
+                            pictureBox1.Image = Image.FromFile(reader["Image"].ToString());
+                            Console.WriteLine("Genre1: " + reader["Genre1"]);
+                            Console.WriteLine("Genre2: " + reader["Genre2"]);
+                            Console.WriteLine("Genre3: " + reader["Genre3"]);
+
+
+                            if (!string.IsNullOrEmpty(reader["Genre1"].ToString()))
+                            {
+                                label4.Text = reader["Genre1"].ToString();
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(reader["Genre2"].ToString()))
+                            {
+                                label5.Text = reader["Genre2"].ToString();
+                            }
+                            else
+                            {
+                                label5.Text = "\0";
+                                label5.BackColor = Color.FromArgb(70, 73, 76);
+                                label5.ForeColor = Color.FromArgb(70, 73, 76);
+                            }
+                            if (!string.IsNullOrWhiteSpace(reader["Genre3"].ToString()))
+                            {
+                                label6.Text = reader["Genre3"].ToString();
+                            }
+                            else
+                            {
+                                label6.Text = "\0";
+                                label6.BackColor = Color.FromArgb(70, 73, 76);
+                                label6.ForeColor = Color.FromArgb(70, 73, 76);
+                            }
+
+
+
+                        }
                     }
                 }
-                
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
+                }
+
             }
             
 
@@ -480,24 +493,32 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open(); 
-
-                using (SqlCommand cmd = new SqlCommand(query, Con))
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                try
                 {
-                    while (reader.Read())
+                    Con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        games.Add((
-                            Convert.ToInt32(reader["G_Id"]),
-                            reader["G_Title"].ToString(),
-                            reader["G_Price"].ToString(),
-                            reader["Image"].ToString(),
-                            reader["G_ReleaseDate"].ToString(),
-                            reader["Genre1"].ToString(),
-                            reader["Genre2"].ToString(),
-                            reader["Genre3"].ToString()
-                        ));
+                        while (reader.Read())
+                        {
+                            games.Add((
+                                Convert.ToInt32(reader["G_Id"]),
+                                reader["G_Title"].ToString(),
+                                reader["G_Price"].ToString(),
+                                reader["Image"].ToString(),
+                                reader["G_ReleaseDate"].ToString(),
+                                reader["Genre1"].ToString(),
+                                reader["Genre2"].ToString(),
+                                reader["Genre3"].ToString()
+                            ));
+                        }
                     }
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
 
                 // Step 2: Query each game's library status
@@ -572,27 +593,35 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
 
                 using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                 {
-                    Con.Open();
-
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    try
                     {
-                        cmd.Parameters.AddWithValue("@Game_Name", "%" +Game_Name + "%");
-                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        Con.Open();
+
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            while (reader.Read())
+                            cmd.Parameters.AddWithValue("@Game_Name", "%" + Game_Name + "%");
+                            using (SqlDataReader reader = cmd.ExecuteReader())
                             {
-                                games.Add((
-                                    Convert.ToInt32(reader["G_Id"]),
-                                    reader["G_Title"].ToString(),
-                                    reader["G_Price"].ToString(),
-                                    reader["Image"].ToString(),
-                                    reader["G_ReleaseDate"].ToString(),
-                                    reader["Genre1"].ToString(),
-                                    reader["Genre2"].ToString(),
-                                    reader["Genre3"].ToString()
-                                ));
+                                while (reader.Read())
+                                {
+                                    games.Add((
+                                        Convert.ToInt32(reader["G_Id"]),
+                                        reader["G_Title"].ToString(),
+                                        reader["G_Price"].ToString(),
+                                        reader["Image"].ToString(),
+                                        reader["G_ReleaseDate"].ToString(),
+                                        reader["Genre1"].ToString(),
+                                        reader["Genre2"].ToString(),
+                                        reader["Genre3"].ToString()
+                                    ));
+                                }
                             }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
                     }
 
                     // Step 2: Query each game's library status
@@ -702,6 +731,13 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
         private void pictureBox2_Click_1(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            LoginForm lf = new LoginForm();
+            lf.Show();
+            this.Hide();
         }
     }
 }

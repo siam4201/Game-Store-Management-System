@@ -11,38 +11,19 @@ using Microsoft.Data.SqlClient;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 using System.Text.RegularExpressions;
 using System.IO;
-using System.Runtime.InteropServices;
 
 namespace Main_UI
 {
     public partial class RegisterForm : Form
     {
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
-
+       
         SqlConnection Con;
         public RegisterForm()
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
            
         }
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
 
         private void Register_Load(object sender, EventArgs e)
@@ -247,33 +228,32 @@ namespace Main_UI
                 {
                     string sourcePath = ofd.FileName;
                     Console.WriteLine(sourcePath);
-                    string fileName = Path.GetFileName(sourcePath); // e.g. "avatar1.png"
+                    string fileName = Path.GetFileName(sourcePath); 
 
                     Console.WriteLine(fileName);
-                    // Destination folder (relative to bin\Debug or bin\Release)
+                   
                     string destFolder = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture"; //Laptop Change
 
-                    // Full path to the destination file
+                   
                     string destPath = Path.Combine(destFolder, fileName);
 
-                    // Ensure the destination folder exists
+                    
                     if (!Directory.Exists(destFolder))
                     {
                         Directory.CreateDirectory(destFolder);
                     }
 
-                    // Final destination path
+                    
                     try
                     {
-                        // Copy the image (overwrite if exists)
+                        
                         System.IO.File.Copy(sourcePath, destPath);
-                        MessageBox.Show(destPath);
                     }
                     catch (Exception ex)
                     {
                         MessageBox.Show("Copy failed: " + ex.Message);
                     }
-                    // Save just the file name (e.g. "avatar1.png") to DB
+                
                     string imageNameForDatabase = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Profile_Picture\" + fileName;
                      
                     textBox3.Text = fileName;

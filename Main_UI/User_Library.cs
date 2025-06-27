@@ -10,7 +10,6 @@ using System.Web.UI;
 using System.Windows.Forms;
 using Microsoft.Data;
 using Microsoft.Data.SqlClient;
-using System.Runtime.InteropServices;
 using System.Web.Hosting;
 
 
@@ -25,36 +24,18 @@ namespace Main_UI
     public partial class User_Library : Form
     {
 
-
-        [DllImport("user32.dll")]
-        public static extern bool ReleaseCapture();
-
-        [DllImport("user32.dll")]
-        public static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
-
-        public const int WM_NCLBUTTONDOWN = 0xA1;
-        public const int HTCAPTION = 0x2;
-
-
+        private Library_List currentlySelectedControl = null;
         SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False");
         private int userid;
         public User_Library(int userid)
         {
-            this.MouseDown += DragArea_MouseDown;
             InitializeComponent();
             this.userid = userid;
             LoadGames();
             loaduser();
         }
 
-        private void DragArea_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                ReleaseCapture();
-                SendMessage(this.Handle, WM_NCLBUTTONDOWN, HTCAPTION, 0);
-            }
-        }
+        
 
         public void loaduser()
         {
@@ -64,15 +45,23 @@ namespace Main_UI
                 Con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, Con))
                 {
-                    cmd.Parameters.AddWithValue("@Id", userid);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    try
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@Id", userid);
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            label4.Text = "$" + reader["Wallet"].ToString();
+                            while (reader.Read())
+                            {
+                                label4.Text = "$" + reader["Wallet"].ToString();
 
-                            pictureBox3.Image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                                pictureBox3.Image = Image.FromFile(reader["ProfilePicturePath"].ToString());
+                            }
                         }
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
                     }
                 }
 
@@ -86,45 +75,61 @@ namespace Main_UI
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open();
-                string query = "SELECT GL.G_Id from Games_Library GL where GL.Id = @UserID";
-                SqlCommand cmd = new SqlCommand(query, Con);
-                cmd.Parameters.AddWithValue("@UserID",userid);
                 List<int> gameIds = new List<int>();
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                try
                 {
-                    while (reader.Read())
+                    Con.Open();
+                    string query = "SELECT GL.G_Id from Games_Library GL where GL.Id = @UserID";
+                    SqlCommand cmd = new SqlCommand(query, Con);
+                    cmd.Parameters.AddWithValue("@UserID", userid);
+                    
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        string id = reader["G_Id"].ToString();
-                        gameIds.Add(Int32.Parse(id));
+                        while (reader.Read())
+                        {
+                            string id = reader["G_Id"].ToString();
+                            gameIds.Add(Int32.Parse(id));
+                        }
                     }
                 }
-
-                string query2 = "SELECT G_Title,Image from Games where G_Id = @GamesID AND G_Flag = 'T'";
-                SqlCommand secondcmd = new SqlCommand(query2, Con);
-
-                foreach (int gameId in gameIds)
+                catch (Exception E)
                 {
-                    secondcmd.Parameters.Clear();
-                    secondcmd.Parameters.AddWithValue("@GamesID", gameId);
-                    using (SqlDataReader reader = secondcmd.ExecuteReader())
+                    MessageBox.Show(E.Message);
+                    return;
+                }
+                try
+                {
+                    string query2 = "SELECT G_Title,Image from Games where G_Id = @GamesID AND G_Flag = 'T'";
+                    SqlCommand secondcmd = new SqlCommand(query2, Con);
+
+                    foreach (int gameId in gameIds)
                     {
-                        if (reader.Read())
+                        secondcmd.Parameters.Clear();
+                        secondcmd.Parameters.AddWithValue("@GamesID", gameId);
+                        using (SqlDataReader reader = secondcmd.ExecuteReader())
                         {
-                            string title = reader["G_Title"].ToString();
-                            string image = reader["Image"].ToString();
+                            if (reader.Read())
+                            {
+                                string title = reader["G_Title"].ToString();
+                                string image = reader["Image"].ToString();
 
 
-                            Library_List ll = new Library_List();
-                            ll.GameName = title;
-                            ll.Icon = Image.FromFile(image);
-                            ll.Tag = gameId.ToString();
-                            ll.ControlClicked += ll_ControlClicked;
-                            flowLayoutPanel1.Controls.Add(ll);
+                                Library_List ll = new Library_List();
+                                ll.GameName = title;
+                                ll.Icon = Image.FromFile(image);
+                                ll.Tag = gameId.ToString();
+                                ll.ControlClicked += ll_ControlClicked;
+                                flowLayoutPanel1.Controls.Add(ll);
+                            }
+
                         }
-                        
                     }
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
 
             }
@@ -135,6 +140,18 @@ namespace Main_UI
             Library_List clickedControl = sender as Library_List;
             string tag = clickedControl?.Tag?.ToString();
 
+            
+
+            if (currentlySelectedControl != null)
+            {
+                currentlySelectedControl.BorderStyle = BorderStyle.None;
+            }
+
+
+
+            clickedControl.BorderStyle = BorderStyle.FixedSingle;
+            currentlySelectedControl = clickedControl;
+
             string image;
             string date;
             string description;
@@ -144,58 +161,66 @@ namespace Main_UI
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
-                Con.Open();
-                string query = "SELECT G.Image, G.G_Releasedate, G.Description, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
-                SqlCommand cmd = new SqlCommand(query, Con);
-                cmd.Parameters.AddWithValue("@G_Id", Convert.ToInt32(tag));
-                List<int> gameIds = new List<int>();
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                try
                 {
-                    while (reader.Read())
+                    Con.Open();
+                    string query = "SELECT G.Image, G.G_Releasedate, G.Description, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
+                    SqlCommand cmd = new SqlCommand(query, Con);
+                    cmd.Parameters.AddWithValue("@G_Id", Convert.ToInt32(tag));
+                    List<int> gameIds = new List<int>();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        image = reader["Image"].ToString();
-                        pictureBox1.Image = Image.FromFile(image);
-                        date = reader["G_Releasedate"].ToString();
-                        label3.Text = date;
-                        description = reader["Description"].ToString();
-                        textBox1.Text = description;
-                        genre1 = reader["Genre1"].ToString();
-                        lbl_tag3.Text = genre1;
-
-                        if (!string.IsNullOrEmpty(reader["Genre2"].ToString()))
+                        while (reader.Read())
                         {
-                            genre2 = reader["Genre2"].ToString();
-                            label1.Text = genre2;
-                            label1.BackColor = Color.FromArgb(76, 92, 104);
-                            label1.ForeColor = Color.FromArgb(197, 195, 198);
-                        }
-                        else
-                        {
-                            genre2 = null;
-                            label1.BackColor = Color.FromArgb(39, 63, 79);
-                            label1.ForeColor = Color.FromArgb(39, 63, 79);
-                        }
+                            image = reader["Image"].ToString();
+                            pictureBox1.Image = Image.FromFile(image);
+                            date = reader["G_Releasedate"].ToString();
+                            label3.Text = date;
+                            description = reader["Description"].ToString();
+                            textBox1.Text = description;
+                            genre1 = reader["Genre1"].ToString();
+                            lbl_tag3.Text = genre1;
 
-                        if (!string.IsNullOrEmpty(reader["Genre3"].ToString()))
-                        {
-                            genre3 = reader["Genre3"].ToString();
-                            label2.Text = genre3;
-                            label2.BackColor = Color.FromArgb(76, 92, 104);
-                            label2.ForeColor = Color.FromArgb(197, 195, 198);
-                        }
-                        else
-                        {
-                            genre3 = null;
-                            label2.BackColor = Color.FromArgb(39, 63, 79);
-                            label2.ForeColor = Color.FromArgb(39, 63, 79);
-                        }
+                            if (!string.IsNullOrEmpty(reader["Genre2"].ToString()))
+                            {
+                                genre2 = reader["Genre2"].ToString();
+                                label1.Text = genre2;
+                                label1.BackColor = Color.FromArgb(76, 92, 104);
+                                label1.ForeColor = Color.FromArgb(197, 195, 198);
+                            }
+                            else
+                            {
+                                genre2 = null;
+                                label1.BackColor = Color.FromArgb(39, 63, 79);
+                                label1.ForeColor = Color.FromArgb(39, 63, 79);
+                            }
 
-                        
+                            if (!string.IsNullOrEmpty(reader["Genre3"].ToString()))
+                            {
+                                genre3 = reader["Genre3"].ToString();
+                                label2.Text = genre3;
+                                label2.BackColor = Color.FromArgb(76, 92, 104);
+                                label2.ForeColor = Color.FromArgb(197, 195, 198);
+                            }
+                            else
+                            {
+                                genre3 = null;
+                                label2.BackColor = Color.FromArgb(39, 63, 79);
+                                label2.ForeColor = Color.FromArgb(39, 63, 79);
+                            }
 
+
+
+
+                        }
 
                     }
-
+                }
+                catch (Exception E)
+                {
+                    MessageBox.Show(E.Message);
+                    return;
                 }
             }
         }
