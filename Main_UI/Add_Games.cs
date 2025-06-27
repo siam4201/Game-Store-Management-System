@@ -898,256 +898,265 @@ namespace Main_UI
 
         private void button2_Click_1(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(Game_Name.Text.Trim()))
+            if (!string.IsNullOrEmpty(Game_Id))
             {
-                string G_Name = Game_Name.Text.Trim();
-                if (string.IsNullOrWhiteSpace(G_Name))
+                if (!string.IsNullOrEmpty(Game_Name.Text.Trim()))
                 {
-                    MessageBox.Show("Game name is required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                if (GameNameExists(G_Name))
-                {
-                    MessageBox.Show("Game name already exists. Please choose another.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"Update Games Set G_Title = @Title where G_Id = @ID";
-                using(Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using(SqlCommand cmd = new SqlCommand(query,Con))
+                    string G_Name = Game_Name.Text.Trim();
+                    if (string.IsNullOrWhiteSpace(G_Name))
                     {
-                        try
+                        MessageBox.Show("Game name is required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    if (GameNameExists(G_Name))
+                    {
+                        MessageBox.Show("Game name already exists. Please choose another.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    string query = @"Update Games Set G_Title = @Title where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@Title", G_Name);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (Exception E)
-                        {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@Title", G_Name);
+                                cmd.ExecuteNonQuery();
+                            }
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if (!string.IsNullOrEmpty(Game_Date.Text.Trim()))
-            {
-                DateTime G_Date;
-                if (!DateTime.TryParseExact(Game_Date.Text.Trim(), "yyyy/MM/dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out G_Date))
+                if (!string.IsNullOrEmpty(Game_Date.Text.Trim()))
                 {
-                    MessageBox.Show("Invalid date format. Use yyyy/MM/dd.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                if (G_Date < DateTime.Today)
-                {
-                    MessageBox.Show("Release Date Needs to Start From Today Or Tommorow.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"Update Games Set G_ReleaseDate = @G_ReleaseDate where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    DateTime G_Date;
+                    if (!DateTime.TryParseExact(Game_Date.Text.Trim(), "yyyy/MM/dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out G_Date))
                     {
-                        try
+                        MessageBox.Show("Invalid date format. Use yyyy/MM/dd.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (G_Date < DateTime.Today)
+                    {
+                        MessageBox.Show("Release Date Needs to Start From Today Or Tommorow.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    string query = @"Update Games Set G_ReleaseDate = @G_ReleaseDate where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@G_ReleaseDate", G_Date);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (Exception E)
-                        {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@G_ReleaseDate", G_Date);
+                                cmd.ExecuteNonQuery();
+                            }
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if (!string.IsNullOrEmpty(Game_Size.Text.Trim()))
-            {
-                float G_Size;
-                if (!float.TryParse(Game_Size.Text.Trim(), out G_Size) || G_Size <= 0)
+                if (!string.IsNullOrEmpty(Game_Size.Text.Trim()))
                 {
-                    MessageBox.Show("Invalid game size. Enter a positive number.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"Update Games Set G_Size = @G_Size where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    float G_Size;
+                    if (!float.TryParse(Game_Size.Text.Trim(), out G_Size) || G_Size <= 0)
                     {
-                        try
+                        MessageBox.Show("Invalid game size. Enter a positive number.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    string query = @"Update Games Set G_Size = @G_Size where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@G_Size", G_Size);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (Exception E)
-                        {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@G_Size", G_Size);
+                                cmd.ExecuteNonQuery();
+                            }
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if (!string.IsNullOrEmpty(Game_Price.Text.Trim()))
-            {
-                // Validate price
-                float G_Price;
-                if (!float.TryParse(Game_Price.Text.Trim(), out G_Price) || G_Price < 0)
+                if (!string.IsNullOrEmpty(Game_Price.Text.Trim()))
                 {
-                    MessageBox.Show("Invalid game price. Enter a valid number (0 or more).", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"Update Games Set G_Price = @G_Price where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    // Validate price
+                    float G_Price;
+                    if (!float.TryParse(Game_Price.Text.Trim(), out G_Price) || G_Price < 0)
                     {
-                        try
+                        MessageBox.Show("Invalid game price. Enter a valid number (0 or more).", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    string query = @"Update Games Set G_Price = @G_Price where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@G_Price", G_Price);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (Exception E)
-                        {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@G_Price", G_Price);
+                                cmd.ExecuteNonQuery();
+                            }
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if (!string.IsNullOrEmpty(textBox1.Text.Trim()))
-            {
-                // Validate description
-                string G_Description = textBox1.Text.Trim();
-                if (string.IsNullOrWhiteSpace(G_Description))
+                if (!string.IsNullOrEmpty(textBox1.Text.Trim()))
                 {
-                    MessageBox.Show("Description is required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                if (G_Description.Length > 200)
-                {
-                    MessageBox.Show("Max Allowed text is 200 character", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                string query = @"Update Games Set Description = @Description where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    // Validate description
+                    string G_Description = textBox1.Text.Trim();
+                    if (string.IsNullOrWhiteSpace(G_Description))
                     {
-                        try
+                        MessageBox.Show("Description is required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (G_Description.Length > 200)
+                    {
+                        MessageBox.Show("Max Allowed text is 200 character", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    string query = @"Update Games Set Description = @Description where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@Description", G_Description);
-                            cmd.ExecuteNonQuery();
-                        }
-                        catch (Exception E)
-                        {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@Description", G_Description);
+                                cmd.ExecuteNonQuery();
+                            }
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if (!string.IsNullOrEmpty(Game_Genre.Text.TrimEnd(',')))
-            {
-                string _genre = Game_Genre.Text.TrimEnd(',');
-
-                string[] split = _genre.Split(',');
-
-                string[] genres = new string[3];
-
-                for (int i = 0; i < split.Length && i < 3; i++)
+                if (!string.IsNullOrEmpty(Game_Genre.Text.TrimEnd(',')))
                 {
-                    genres[i] = string.IsNullOrWhiteSpace(split[i]) ? null : split[i];
-                }
+                    string _genre = Game_Genre.Text.TrimEnd(',');
 
-                string query = @"Update G_Genre Set Genre1 = @Genre1, Genre2 = @Genre2, Genre3 = @Genre3 where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
-                {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    string[] split = _genre.Split(',');
+
+                    string[] genres = new string[3];
+
+                    for (int i = 0; i < split.Length && i < 3; i++)
                     {
-                        try
-                        {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@Genre1", genres[0]);
-                            cmd.Parameters.AddWithValue("@Genre2", string.IsNullOrWhiteSpace(genres[1]) ? DBNull.Value : (object)genres[1]);
-                            cmd.Parameters.AddWithValue("@Genre3", string.IsNullOrWhiteSpace(genres[2]) ? DBNull.Value : (object)genres[2]);
-                            cmd.ExecuteNonQuery();
-                        }
+                        genres[i] = string.IsNullOrWhiteSpace(split[i]) ? null : split[i];
+                    }
 
-                        catch (Exception E)
+                    string query = @"Update G_Genre Set Genre1 = @Genre1, Genre2 = @Genre2, Genre3 = @Genre3 where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                    {
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            MessageBox.Show(E.Message);
-                            return;
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@Genre1", genres[0]);
+                                cmd.Parameters.AddWithValue("@Genre2", string.IsNullOrWhiteSpace(genres[1]) ? DBNull.Value : (object)genres[1]);
+                                cmd.Parameters.AddWithValue("@Genre3", string.IsNullOrWhiteSpace(genres[2]) ? DBNull.Value : (object)genres[2]);
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
-            }
 
-            if(!string.IsNullOrEmpty(textBox3.Tag.ToString()))
-            {
-                string query = @"Update Games Set Image = @Image where G_Id = @ID";
-                using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+                if (!string.IsNullOrEmpty(textBox3.Tag.ToString()))
                 {
-                    Con.Open();
-                    using (SqlCommand cmd = new SqlCommand(query, Con))
+                    string query = @"Update Games Set Image = @Image where G_Id = @ID";
+                    using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
                     {
-                        try
+                        Con.Open();
+                        using (SqlCommand cmd = new SqlCommand(query, Con))
                         {
-                            cmd.Parameters.AddWithValue("@ID", Game_Id);
-                            cmd.Parameters.AddWithValue("@Image", textBox3.Tag);
-                            cmd.ExecuteNonQuery();
-                        }
+                            try
+                            {
+                                cmd.Parameters.AddWithValue("@ID", Game_Id);
+                                cmd.Parameters.AddWithValue("@Image", textBox3.Tag);
+                                cmd.ExecuteNonQuery();
+                            }
 
-                        catch(Exception E)
-                        { MessageBox.Show(E.Message);
-                            return;
+                            catch (Exception E)
+                            {
+                                MessageBox.Show(E.Message);
+                                return;
+                            }
                         }
                     }
                 }
+
+
+                Game_Name.Text = "\0";
+                Game_Date.Text = "\0";
+                Game_Size.Text = "\0";
+                textBox1.Text = "\0";
+                Game_Price.Text = "\0";
+                textBox3.Text = "\0";
+                textBox3.Tag = "\0";
+                Game_Genre.Text = "\0";
+                checkBox1.Checked = false;
+                genre = 2;
+                checkBox2.Checked = false;
+                genre = 2;
+                checkBox3.Checked = false;
+                genre = 2;
+                checkBox4.Checked = false;
+                genre = 2;
+                checkBox5.Checked = false;
+                genre = 2;
+                checkBox6.Checked = false;
+                genre = 0;
+                loadgames();
             }
 
-
-            Game_Name.Text = "\0";
-            Game_Date.Text = "\0";
-            Game_Size.Text = "\0";
-            textBox1.Text = "\0";
-            Game_Price.Text = "\0";
-            textBox3.Text = "\0";
-            textBox3.Tag = "\0";
-            Game_Genre.Text = "\0";
-            checkBox1.Checked = false;
-            genre = 2;
-            checkBox2.Checked = false;
-            genre = 2;
-            checkBox3.Checked = false;
-            genre = 2;
-            checkBox4.Checked = false;
-            genre = 2;
-            checkBox5.Checked = false;
-            genre = 2;
-            checkBox6.Checked = false;
-            genre = 0;
-            loadgames();
+            else
+            {
+                MessageBox.Show("Select a Game.");
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
