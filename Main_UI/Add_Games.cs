@@ -101,7 +101,7 @@ namespace Main_UI
                                     }
                                     else
                                     {
-                                        dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                        dgl.Tagcol2 = Color.FromArgb(29, 53, 69);
                                         dgl.Tag2 = "\0";
                                     }
 
@@ -111,7 +111,7 @@ namespace Main_UI
                                     }
                                     else
                                     {
-                                        dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                        dgl.Tagcol3 = Color.FromArgb(29, 53, 69);
                                         dgl.Tag3 = "\0";
                                     }
                                     dgl.ControlClicked += DGL_ControlClicked;
@@ -173,7 +173,7 @@ namespace Main_UI
                                 }
                                 else
                                 {
-                                    dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                    dgl.Tagcol2 = Color.FromArgb(29, 53, 69);
                                     dgl.Tag2 = "\0";
                                 }
 
@@ -183,7 +183,7 @@ namespace Main_UI
                                 }
                                 else
                                 {
-                                    dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                    dgl.Tagcol3 = Color.FromArgb(29, 53, 69);
                                     dgl.Tag3 = "\0";
                                 }
                                 dgl.ControlClicked += DGL_ControlClicked;
@@ -248,7 +248,7 @@ namespace Main_UI
                                         }
                                         else
                                         {
-                                            dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tagcol2 = Color.FromArgb(29, 53, 69);
                                             dgl.Tag2 = "\0";
                                         }
 
@@ -258,7 +258,7 @@ namespace Main_UI
                                         }
                                         else
                                         {
-                                            dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tagcol3 = Color.FromArgb(29, 53, 69);
                                             dgl.Tag3 = "\0";
                                         }
                                         dgl.ControlClicked += DGL_ControlClicked;
@@ -325,7 +325,7 @@ namespace Main_UI
                                         }
                                         else
                                         {
-                                            dgl.Tagcol2 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tagcol2 = Color.FromArgb(29, 53, 69);
                                             dgl.Tag2 = "\0";
                                         }
 
@@ -335,7 +335,7 @@ namespace Main_UI
                                         }
                                         else
                                         {
-                                            dgl.Tagcol3 = Color.FromArgb(39, 63, 79);
+                                            dgl.Tagcol3 = Color.FromArgb(29, 53, 69);
                                             dgl.Tag3 = "\0";
                                         }
                                         dgl.ControlClicked += DGL_ControlClicked;
@@ -595,32 +595,32 @@ namespace Main_UI
                 {
                     string sourcePath = ofd.FileName;
                     Console.WriteLine(sourcePath);
-                    string fileName = Path.GetFileName(sourcePath); // e.g. "avatar1.png"
+                    string fileName = Path.GetFileName(sourcePath); 
 
                     Console.WriteLine(fileName);
-                    // Destination folder (relative to bin\Debug or bin\Release)
+                    
                     string destFolder = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Game_Images"; //Laptop Change
 
-                    // Full path to the destination file
+                   
                     string destPath = Path.Combine(destFolder, fileName);
 
-                    // Ensure the destination folder exists
+                   
                     if (!Directory.Exists(destFolder))
                     {
                         Directory.CreateDirectory(destFolder);
                     }
 
-                    // Final destination path
+                  
                     try
                     {
-                        // Copy the image (overwrite if exists)
+                        
                         System.IO.File.Copy(sourcePath, destPath);
                     }
                     catch (Exception ex)
                     {
                         MessageBox.Show("Copy failed: " + ex.Message);
                     }
-                    // Save just the file name (e.g. "avatar1.png") to DB
+                    
                     string imageNameForDatabase = @"C:\Users\siams\Downloads\Gamestore\Main_UI\Resources\Game_Images\" + fileName;
 
                     textBox3.Text = fileName;
@@ -1188,9 +1188,18 @@ namespace Main_UI
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Dev_Form DV = new Dev_Form(dev_id);
-            DV.Show();    
-            this.Hide();
+            if (dev_id != 0)
+            {
+                Dev_Form DV = new Dev_Form(dev_id);
+                DV.Show();
+                this.Hide();
+            }
+            else 
+            {
+                Admin_Form af = new Admin_Form();
+                af.Show();
+                this.Hide();
+            }
             
         }
 

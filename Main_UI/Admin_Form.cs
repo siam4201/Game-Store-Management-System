@@ -32,6 +32,7 @@ namespace Main_UI
         {
             Add_Games ag = new Add_Games();
             ag.Show();
+            this.Hide();
         }
 
         private void Sales_Click(object sender, EventArgs e)

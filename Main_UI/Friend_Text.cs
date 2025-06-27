@@ -109,7 +109,34 @@ namespace Main_UI
                 }
             }
 
-            
+            string query2 = @"UPDATE Friends 
+                 SET M_Last_Text = @text 
+                 WHERE F_ID = @F_ID AND U_ID = @U_ID";
+
+            using (SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
+            {
+                using (SqlCommand cmd = new SqlCommand(query2, Con))
+                {
+                    try
+                    {
+                        cmd.Parameters.AddWithValue("@text", textBox4.Text);
+                        cmd.Parameters.AddWithValue("@U_ID", F_ID);
+                        cmd.Parameters.AddWithValue("@F_ID", U_ID);
+
+                        Con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+                    catch (Exception E)
+                    {
+                        MessageBox.Show(E.Message);
+                        return;
+                    }
+                }
+            }
+
+            loadtexts();
+
+
         }
 
         private void pictureBox4_Click(object sender, EventArgs e)

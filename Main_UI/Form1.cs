@@ -229,10 +229,10 @@ namespace Main_UI
 
                         if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
                         if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol2 = Color.FromArgb(29, 53, 69);
 
                         if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol3 = Color.FromArgb(29, 53, 69);
 
                         if (inLibrary)
                         {
@@ -327,10 +327,10 @@ namespace Main_UI
 
                         if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
                         if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol2 = Color.FromArgb(29, 53, 69);
 
                         if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol3 = Color.FromArgb(29, 53, 69);
 
                         if (inLibrary)
                         {
@@ -553,10 +553,10 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
 
                         if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
                         if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                        else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol2 = Color.FromArgb(29, 53, 69);
 
                         if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                        else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+                        else gameslist.Tagcol3 = Color.FromArgb(29, 53, 69);
 
                         if (inLibrary)
                         {
@@ -656,10 +656,10 @@ ORDER BY G.Sales DESC, G.G_Id ASC; ";
 
                             if (!string.IsNullOrEmpty(game.Genre1)) gameslist.Tag1 = game.Genre1;
                             if (!string.IsNullOrEmpty(game.Genre2)) gameslist.Tag2 = game.Genre2;
-                            else gameslist.Tagcol2 = Color.FromArgb(39, 63, 79);
+                            else gameslist.Tagcol2 = Color.FromArgb(29, 53, 69);
 
                             if (!string.IsNullOrEmpty(game.Genre3)) gameslist.Tag3 = game.Genre3;
-                            else gameslist.Tagcol3 = Color.FromArgb(39, 63, 79);
+                            else gameslist.Tagcol3 = Color.FromArgb(29, 53, 69);
 
                             if (inLibrary)
                             {

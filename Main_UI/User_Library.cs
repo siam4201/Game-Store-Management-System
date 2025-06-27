@@ -140,7 +140,11 @@ namespace Main_UI
             Library_List clickedControl = sender as Library_List;
             string tag = clickedControl?.Tag?.ToString();
 
-            
+
+            button1.Text = "Play";
+            button1.BackColor = Color.FromArgb(254, 119, 67);
+            play = false;
+
 
             if (currentlySelectedControl != null)
             {
@@ -158,13 +162,14 @@ namespace Main_UI
             string genre1;
             string genre2;
             string genre3;
+            string size;
 
             using (Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\siams\Documents\Game-Store-Management.mdf;Integrated Security=True;Connect Timeout=30;Encrypt=False"))
             {
                 try
                 {
                     Con.Open();
-                    string query = "SELECT G.Image, G.G_Releasedate, G.Description, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
+                    string query = "SELECT G.Image, G.G_Releasedate, G.Description,G.G_Size, GG.Genre1, GG.Genre2, GG.Genre3 FROM Games G join G_Genre GG ON GG.G_Id = @G_Id where G.G_Id = @G_Id";
                     SqlCommand cmd = new SqlCommand(query, Con);
                     cmd.Parameters.AddWithValue("@G_Id", Convert.ToInt32(tag));
                     List<int> gameIds = new List<int>();
@@ -181,6 +186,8 @@ namespace Main_UI
                             textBox1.Text = description;
                             genre1 = reader["Genre1"].ToString();
                             lbl_tag3.Text = genre1;
+                            size = reader["G_Size"].ToString();
+                            label5.Text = size + "GB";
 
                             if (!string.IsNullOrEmpty(reader["Genre2"].ToString()))
                             {
@@ -192,8 +199,8 @@ namespace Main_UI
                             else
                             {
                                 genre2 = null;
-                                label1.BackColor = Color.FromArgb(39, 63, 79);
-                                label1.ForeColor = Color.FromArgb(39, 63, 79);
+                                label1.BackColor = Color.FromArgb(29, 53, 69);
+                                label1.ForeColor = Color.FromArgb(29, 53, 69);
                             }
 
                             if (!string.IsNullOrEmpty(reader["Genre3"].ToString()))
@@ -206,8 +213,8 @@ namespace Main_UI
                             else
                             {
                                 genre3 = null;
-                                label2.BackColor = Color.FromArgb(39, 63, 79);
-                                label2.ForeColor = Color.FromArgb(39, 63, 79);
+                                label2.BackColor = Color.FromArgb(29, 53, 69);
+                                label2.ForeColor = Color.FromArgb(29, 53, 69);
                             }
 
 
@@ -284,6 +291,23 @@ namespace Main_UI
         private void pictureBox2_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        bool play = false;
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (!play)
+            {
+                button1.Text = "Playing";
+                button1.BackColor = Color.DeepSkyBlue;
+                play = true;
+            }
+            else 
+            {
+                button1.Text = "Play";
+                button1.BackColor = Color.FromArgb(254, 119, 67);
+                play = false;
+            }
         }
     }
 }

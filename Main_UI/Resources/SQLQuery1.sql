@@ -87,6 +87,8 @@ CREATE TABLE Friends(
 );
 
 
+select * from Friends
+
 INSERT INTO Friends (F_ID, U_ID, M_Last_Text, U_Last_Text)
 VALUES 
 (1, 2, 'See you online!', 'Sure!'),

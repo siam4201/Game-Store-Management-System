@@ -16,6 +16,7 @@ namespace Main_UI
     {
         SqlConnection Con;
         int user_ID;
+        private Friends_List currentlySelectedControl = null;
         public Friends_Tab(int user_ID)
         {
             InitializeComponent();
@@ -101,6 +102,16 @@ namespace Main_UI
             string tag = clickedControl?.Tag?.ToString();
             Friend_Text ft = new Friend_Text(user_ID, userid(tag));
             ft.Show();
+            
+            if (currentlySelectedControl != null)
+            {
+                currentlySelectedControl.BorderStyle = BorderStyle.None;
+            }
+
+
+
+            clickedControl.BorderStyle = BorderStyle.FixedSingle;
+            currentlySelectedControl = clickedControl;
         }
 
         private void button1_Click(object sender, EventArgs e)

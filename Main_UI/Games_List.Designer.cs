@@ -61,7 +61,7 @@
             // 
             // lbl_name
             // 
-            this.lbl_name.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_name.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_name.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.lbl_name.FlatAppearance.BorderSize = 0;
             this.lbl_name.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -82,7 +82,7 @@
             // 
             this.lbl_tag2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
             this.lbl_tag2.Font = new System.Drawing.Font("Pixelify Sans", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.lbl_tag2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_tag2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_tag2.Location = new System.Drawing.Point(283, 70);
             this.lbl_tag2.Name = "lbl_tag2";
             this.lbl_tag2.Size = new System.Drawing.Size(72, 23);
@@ -93,7 +93,7 @@
             // 
             this.lbl_tag.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
             this.lbl_tag.Font = new System.Drawing.Font("Pixelify Sans", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.lbl_tag.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_tag.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_tag.Location = new System.Drawing.Point(205, 70);
             this.lbl_tag.Name = "lbl_tag";
             this.lbl_tag.Size = new System.Drawing.Size(72, 23);
@@ -105,7 +105,7 @@
             // 
             this.lbl_tag3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
             this.lbl_tag3.Font = new System.Drawing.Font("Pixelify Sans", 9.749999F, System.Drawing.FontStyle.Bold);
-            this.lbl_tag3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_tag3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_tag3.Location = new System.Drawing.Point(361, 70);
             this.lbl_tag3.Name = "lbl_tag3";
             this.lbl_tag3.Size = new System.Drawing.Size(72, 23);
@@ -114,7 +114,7 @@
             // 
             // lbl_price
             // 
-            this.lbl_price.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_price.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_price.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.lbl_price.FlatAppearance.BorderSize = 0;
             this.lbl_price.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -132,7 +132,7 @@
             // 
             // lbl_releasedate
             // 
-            this.lbl_releasedate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.lbl_releasedate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.lbl_releasedate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.lbl_releasedate.FlatAppearance.BorderSize = 0;
             this.lbl_releasedate.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -153,7 +153,7 @@
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(119)))), ((int)(((byte)(67)))));
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Pixelify Sans", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.button1.Location = new System.Drawing.Point(204, 31);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(86, 34);
@@ -167,7 +167,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(39)))), ((int)(((byte)(63)))), ((int)(((byte)(79)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(53)))), ((int)(((byte)(69)))));
             this.Controls.Add(this.button1);
             this.Controls.Add(this.lbl_releasedate);
             this.Controls.Add(this.lbl_price);
